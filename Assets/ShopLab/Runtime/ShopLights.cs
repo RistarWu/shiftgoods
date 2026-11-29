@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -135,12 +136,33 @@ namespace ShiftGame
             nextSceneScan = 0;
             attachedEye = GetComponent<Camera>();
             ActiveRigs.Add(this);
-            Camera.onPreCull += PrepareLighting;
-            Camera.onPostRender += FinishLighting;
+            // URP 不触发 Camera.onPreCull/onPostRender，改用管线级回调。
+            if (GraphicsSettings.currentRenderPipeline != null)
+            {
+                RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
+                RenderPipelineManager.endCameraRendering += OnEndCameraRendering;
+            }
+            else
+            {
+                Camera.onPreCull += PrepareLighting;
+                Camera.onPostRender += FinishLighting;
+            }
+        }
+
+        private void OnBeginCameraRendering(ScriptableRenderContext context, Camera camera)
+        {
+            PrepareLighting(camera);
+        }
+
+        private void OnEndCameraRendering(ScriptableRenderContext context, Camera camera)
+        {
+            FinishLighting(camera);
         }
 
         private void OnDisable()
         {
+            RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
+            RenderPipelineManager.endCameraRendering -= OnEndCameraRendering;
             Camera.onPreCull -= PrepareLighting;
             Camera.onPostRender -= FinishLighting;
             ActiveRigs.Remove(this);
@@ -288,6 +310,22 @@ namespace ShiftGame
         private void OnRenderImage(RenderTexture source, RenderTexture destination)
         {
             outline.Render(source, destination);
+        }
+
+        // URP 下由 ShopOutlineFeature 调用，替代 OnRenderImage。
+        internal void RenderOutline(CommandBuffer cmd, RenderTargetIdentifier source, RenderTargetIdentifier destination)
+        {
+            outline.BuildComposite(cmd, source, destination);
+        }
+
+        public void DumpOutline(string dir)
+        {
+            outline.DumpTargets(dir);
+        }
+
+        internal void ExecuteOutlineData(ScriptableRenderContext context)
+        {
+            outline.ExecuteData(context);
         }
 
         private Camera preparedCamera;
@@ -575,7 +613,8 @@ namespace ShiftGame
             if (attachedCamera != camera)
                 Detach();
             if (!Enabled || radiusPixels <= 0 || lightCount <= 0 || camera.rect != new Rect(0, 0, 1, 1)
-                || camera.actualRenderingPath != RenderingPath.Forward || SystemInfo.supportedRenderTargetCount < 4)
+                || (GraphicsSettings.currentRenderPipeline == null && camera.actualRenderingPath != RenderingPath.Forward)
+                || SystemInfo.supportedRenderTargetCount < 4)
             {
                 Detach();
                 ReleaseTargets();
@@ -611,7 +650,9 @@ namespace ShiftGame
                 commands = new CommandBuffer { name = "商店：逐灯阴影圆角" };
             if (!attachedCamera)
             {
-                camera.AddCommandBuffer(FilterEvent, commands);
+                // URP 不执行 Camera.AddCommandBuffer，SRP 下改为立即提交。
+                if (GraphicsSettings.currentRenderPipeline == null)
+                    camera.AddCommandBuffer(FilterEvent, commands);
                 attachedCamera = camera;
             }
 
@@ -664,6 +705,8 @@ namespace ShiftGame
             commands.SetGlobalTexture("_ShopRoundedLightUnion", rounded[2]);
             commands.SetGlobalTexture("_ShopRoundedLightGuide", raw[3]);
             commands.SetGlobalFloat(EnabledId, 1f);
+            if (GraphicsSettings.currentRenderPipeline != null)
+                Graphics.ExecuteCommandBuffer(commands);
         }
 
         private bool EnsureTargets(int width, int height)
@@ -780,7 +823,8 @@ namespace ShiftGame.ShopLab
             eye.depthTextureMode |= DepthTextureMode.Depth;
             values ??= new MaterialPropertyBlock();
             dataCommands = new CommandBuffer { name = "便利店：记录描边所用的表面" };
-            eye.AddCommandBuffer(CameraEvent.BeforeImageEffectsOpaque, dataCommands);
+            if (GraphicsSettings.currentRenderPipeline == null)
+                eye.AddCommandBuffer(CameraEvent.BeforeImageEffectsOpaque, dataCommands);
         }
 
         // 添加商品后可立即调用。定时刷新也允许直接把材质拖到任意新物体上。
@@ -887,6 +931,14 @@ namespace ShiftGame.ShopLab
             }
             dataCommands.SetRenderTarget(BuiltinRenderTextureType.CameraTarget);
             readyForComposite = true;
+            // URP 下不在这里执行：改由 ShopOutlineFeature 在合成前一刻用 context 提交，
+            // 保证与描边合成同一时机，避免渲染目标被后续相机重置导致只剩部分物体。
+        }
+
+        internal void ExecuteData(ScriptableRenderContext context)
+        {
+            if (dataCommands == null || !readyForComposite) return;
+            context.ExecuteCommandBuffer(dataCommands);
         }
 
         bool PrepareTargets(int w, int h)
@@ -933,6 +985,54 @@ namespace ShiftGame.ShopLab
             pen.SetTexture("_Seeds", seeds);
             pen.SetTexture("_ShopSceneColor", source);
             Graphics.Blit(source, destination, pen, roundPenPass);
+        }
+
+        // URP：把描边合成写进命令缓冲，由 ShopOutlineFeature 在透明队列之前提交。
+        internal void BuildComposite(CommandBuffer cmd, RenderTargetIdentifier source, RenderTargetIdentifier destination)
+        {
+            if (!Enabled || !readyForComposite || !pen || !ink)
+            {
+                cmd.Blit(source, destination);
+                return;
+            }
+            pen.SetTexture("_Ink", ink);
+            pen.SetTexture("_Surface", surface);
+            pen.SetTexture("_EyeDepth", eyeDepth);
+            pen.SetVector("_Pixel", new Vector4(1f / ink.width, 1f / ink.height, ink.width, ink.height));
+            pen.SetFloat("_Width", lineWidth);
+            pen.SetFloat("_Feather", featherPixels);
+            pen.SetFloat("_StrokeReach", largestStrokeReach);
+            pen.SetFloat("_CreaseCos", drawCreases ? Mathf.Cos(creaseAngle * Mathf.Deg2Rad) : -2f);
+            cmd.Blit(ink, seeds, pen, findEdgePass);
+            pen.SetTexture("_Seeds", seeds);
+            cmd.SetGlobalTexture("_ShopSceneColor", source);
+            cmd.Blit(source, destination, pen, roundPenPass);
+        }
+
+        // 调试：把描边链路的中间纹理导出成 PNG，用于定位 URP 下的黑带问题。
+        internal void DumpTargets(string dir)
+        {
+            Directory.CreateDirectory(dir);
+            DumpOne(ink, Path.Combine(dir, "outline-ink.png"));
+            DumpOne(surface, Path.Combine(dir, "outline-surface.png"));
+            DumpOne(eyeDepth, Path.Combine(dir, "outline-eyedepth.png"));
+            DumpOne(seeds, Path.Combine(dir, "outline-seeds.png"));
+        }
+
+        static void DumpOne(RenderTexture rt, string path)
+        {
+            if (rt == null) return;
+            var previous = RenderTexture.active;
+            var tmp = RenderTexture.GetTemporary(rt.width, rt.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            Graphics.Blit(rt, tmp);
+            RenderTexture.active = tmp;
+            var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(tex);
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(tmp);
         }
 
         internal void Release()

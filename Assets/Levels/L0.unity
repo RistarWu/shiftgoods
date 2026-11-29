@@ -14306,6 +14306,7 @@ MonoBehaviour:
   shadowResolution: 512
   softShadowSampleWidth: 3
   lightIntensityScale: 3
+  shadowFill: 0
   lights: []
   extraCasters: []
   renderCamera: {fileID: 2082115560}

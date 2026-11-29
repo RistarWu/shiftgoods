@@ -218,6 +218,7 @@ MonoBehaviour:
   shadowResolution: 512
   softShadowSampleWidth: 3
   lightIntensityScale: 1
+  shadowFill: 0
   lights: []
   extraCasters: []
   renderCamera: {fileID: 19301137}
@@ -4356,6 +4357,10 @@ MonoBehaviour:
   cameraClearance: 0.11
   mouseSensitivity: 2.2
   startingPitch: 15
+  turnSmoothTime: 0.08
+  leanSmoothTime: 0.12
+  leanAngle: 90
+  Palyer: {fileID: 0}
 --- !u!143 &1512670423
 CharacterController:
   m_ObjectHideFlags: 0

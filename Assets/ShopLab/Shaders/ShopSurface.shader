@@ -39,7 +39,7 @@ Shader "Shift/商店二分"
         ZTest LEqual
 
         CGINCLUDE
-        #include "UnityCG.cginc"
+        #include "Assets/ShopLab/Shaders/Include/ShopURPCompat.hlsl"
 
         float _TessFactor;
         float _TessEdgePixels;
@@ -683,7 +683,7 @@ Shader "Shift/商店二分"
         {
             // 各灯亮色在线性空间相加；未被任何灯照亮的面积只混入一次暗色。
             Name "SHOP_SURFACE"
-            Tags { "LightMode"="ForwardBase" }
+            Tags { "LightMode"="UniversalForward" }
 
             CGPROGRAM
             #pragma only_renderers d3d11
@@ -692,10 +692,7 @@ Shader "Shift/商店二分"
             #pragma hull ShopHull
             #pragma domain ShopDomain
             #pragma fragment ShopFragment
-            #pragma multi_compile_fwdbase nolightmap nodirlightmap nodynlightmap novertexlight
 
-            #include "Lighting.cginc"
-            #include "AutoLight.cginc"
 
 
             float _ShopRoundedLightMaskEnabled;
@@ -790,7 +787,7 @@ Shader "Shift/商店二分"
         {
             // Built-in 把逐像素点光源放在 ForwardAdd；托管场景已经在主 Pass 收集这些灯。
             Name "SHOP_BUILTIN_POINT"
-            Tags { "LightMode"="ForwardAdd" }
+            Tags { "LightMode"="ShopBuiltinAdd" }
             Blend SrcAlpha OneMinusSrcAlpha
             ColorMask RGB
             ZWrite Off
@@ -802,10 +799,7 @@ Shader "Shift/商店二分"
             #pragma hull ShopPointHull
             #pragma domain ShopDomain
             #pragma fragment ShopBuiltInPointFragment
-            #pragma multi_compile_fwdadd_fullshadows
 
-            #include "Lighting.cginc"
-            #include "AutoLight.cginc"
 
             ShopTessFactors ShopPointPatchFactors(InputPatch<ShopControlPoint, 3> patch)
             {
@@ -990,7 +984,7 @@ Shader "Shift/商店二分"
         {
             // Built-in 灯光照射其他材质时也能使用细分后的投影轮廓。
             Name "SHADOWCASTER"
-            Tags { "LightMode"="ShadowCaster" }
+            Tags { "LightMode"="ShopLegacyShadowCaster" }
 
             CGPROGRAM
             #pragma only_renderers d3d11
@@ -1185,6 +1179,75 @@ Shader "Shift/商店二分"
             #pragma target 5.0
             #pragma vertex FullScreen
             #pragma fragment FilterVertical
+            ENDCG
+        }
+
+        // ---- URP 补充：深度预通道（_CameraDepthTexture / 描边边缘检测依赖它） ----
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode"="DepthOnly" }
+            ZWrite On
+            ColorMask R
+            Cull [_Cull]
+
+            CGPROGRAM
+            #pragma only_renderers d3d11
+            #pragma target 3.0
+            #pragma vertex ShopDepthVert
+            #pragma fragment ShopDepthFrag
+
+            struct ShopDepthVaryings
+            {
+                float4 positionCS : SV_POSITION;
+            };
+
+            ShopDepthVaryings ShopDepthVert(float4 positionOS : POSITION)
+            {
+                ShopDepthVaryings o;
+                o.positionCS = UnityObjectToClipPos(positionOS);
+                return o;
+            }
+
+            half4 ShopDepthFrag(ShopDepthVaryings i) : SV_Target
+            {
+                return 0;
+            }
+            ENDCG
+        }
+
+        // ---- URP 补充：阴影投射（商店自身光照由 ShopLights 接管，这里只保证能进阴影图） ----
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode"="ShadowCaster" }
+            ZWrite On
+            ZTest LEqual
+            ColorMask 0
+            Cull [_Cull]
+
+            CGPROGRAM
+            #pragma only_renderers d3d11
+            #pragma target 3.0
+            #pragma vertex ShopShadowVert
+            #pragma fragment ShopShadowFrag
+
+            struct ShopShadowVaryings
+            {
+                float4 positionCS : SV_POSITION;
+            };
+
+            ShopShadowVaryings ShopShadowVert(float4 positionOS : POSITION)
+            {
+                ShopShadowVaryings o;
+                o.positionCS = UnityObjectToClipPos(positionOS);
+                return o;
+            }
+
+            half4 ShopShadowFrag(ShopShadowVaryings i) : SV_Target
+            {
+                return 0;
+            }
             ENDCG
         }
     }

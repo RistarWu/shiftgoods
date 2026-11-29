@@ -10,24 +10,22 @@ Shader "CartoonShader/Transparent"
 
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" }
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" "RenderPipeline"="UniversalPipeline" }
         Cull [_Cull]
         ZWrite Off
         Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
 
         Pass
         {
-            Tags { "LightMode"="ForwardBase" }
+            Name "ShopTransparent"
+            Tags { "LightMode"="UniversalForward" }
 
             CGPROGRAM
             #pragma target 3.0
             #pragma vertex Vert
             #pragma fragment Frag
-            #pragma multi_compile_fwdbase nolightmap nodirlightmap nodynlightmap novertexlight
-            #pragma multi_compile_fog
 
-            #include "UnityCG.cginc"
-            #include "Lighting.cginc"
+            #include "Assets/ShopLab/Shaders/Include/ShopURPCompat.hlsl"
 
             sampler2D _BaseMap;
             float4 _BaseMap_ST;
@@ -40,7 +38,6 @@ Shader "CartoonShader/Transparent"
                 float2 uv : TEXCOORD0;
                 float3 worldPos : TEXCOORD1;
                 float3 worldNormal : TEXCOORD2;
-                UNITY_FOG_COORDS(3)
             };
 
             Varyings Vert(appdata_base input)
@@ -50,7 +47,6 @@ Shader "CartoonShader/Transparent"
                 output.uv = TRANSFORM_TEX(input.texcoord, _BaseMap);
                 output.worldPos = mul(unity_ObjectToWorld, input.vertex).xyz;
                 output.worldNormal = UnityObjectToWorldNormal(input.normal);
-                UNITY_TRANSFER_FOG(output, output.pos);
                 return output;
             }
 
@@ -65,7 +61,6 @@ Shader "CartoonShader/Transparent"
                 float3 keyColor = lerp(1.0, saturate(_LightColor0.rgb), 0.25);
                 surface.rgb *= lerp(0.75, keyColor, band * saturate(peakColor));
                 surface.a = saturate(surface.a * _Alpha);
-                UNITY_APPLY_FOG(input.fogCoord, surface);
                 return surface;
             }
             ENDCG

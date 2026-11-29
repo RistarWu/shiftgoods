@@ -23,7 +23,7 @@ Shader "Hidden/ShiftGoods/CountdownClock"
             #pragma target 3.0
             #pragma vertex vert_img
             #pragma fragment Frag
-            #include "UnityCG.cginc"
+            #include "Assets/ShopLab/Shaders/Include/ShopURPCompat.hlsl"
 
             sampler2D _MainTex;
             float4 _Dial;

@@ -4794,6 +4794,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftGame.ShopLights
   shadowResolution: 512
   softShadowSampleWidth: 3
+  lightIntensityScale: 1
+  shadowFill: 0
   lights: []
   extraCasters: []
   renderCamera: {fileID: 963194227}
