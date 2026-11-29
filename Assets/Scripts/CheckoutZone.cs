@@ -83,6 +83,7 @@ namespace ShiftGoods
             Score += points;
             RefreshScore();
             pendingScoreHits++;
+            MUSIC.PlayCheckoutSound();
             if (awardLabel != null)
             {
                 awardLabel.text = $"+{points}";
