@@ -257,7 +257,22 @@ namespace ShiftGoods
 
         private void UpdateView()
         {
-            Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+            float lookPitch = pitch;
+            if (possessed != null && possessed.Ability is PosterPortalAbility)
+            {
+                Vector3 outward = possessed.transform.forward;
+                if (outward.y < 0.7f)
+                {
+                    float towardPoster = Mathf.Atan2(-outward.x, -outward.z) * Mathf.Rad2Deg;
+                    yaw = towardPoster + Mathf.Clamp(Mathf.DeltaAngle(towardPoster, yaw), -65f, 65f);
+                }
+                else
+                {
+                    lookPitch = Mathf.Max(pitch, 32f);
+                }
+            }
+
+            Quaternion rotation = Quaternion.Euler(lookPitch, yaw, 0f);
             Vector3 anchor = ControlCenter + Vector3.up * cameraHeight;
             Vector3 backward = rotation * Vector3.back;
             float desiredLength = cameraDistance;

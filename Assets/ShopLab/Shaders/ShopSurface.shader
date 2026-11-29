@@ -29,6 +29,8 @@ Shader "Shift/商店二分"
         _FadeDistance ("亮暗差衰减距离（米）", Float) = 100
         [HideInInspector] _MainTex ("相机输入画面", 2D) = "white" {}
         [HideInInspector] _ShopObjectId ("描边对象编号", Float) = 0
+        [HideInInspector] _DialSectorEnabled ("启用倒计时表盘", Float) = 0
+        [HideInInspector] _Elapsed ("已用时间", Range(0, 1)) = 0
     }
 
     SubShader
@@ -238,6 +240,13 @@ Shader "Shift/商店二分"
         float _FadeDistance;
         float _ShopLightingManaged;
         float _ShopShadowFill;
+        float _DialSectorEnabled;
+        float _Elapsed;
+        float4x4 _ClockWorldToLocal;
+        float4 _DialCenter;
+        float4 _DialRight;
+        float4 _DialUp;
+        float4 _DialForward;
 
         sampler2D _BaseMap;
         float _HasBaseMap;
@@ -269,12 +278,40 @@ Shader "Shift/商店二分"
                 ShopClipSampleAlpha(ShopSampleBaseMap(uv).a);
         }
 
-        float3 ShopBaseColor(float2 uv)
+        float ShopSectorEdge(float distance)
+        {
+            float feather = max(0.5 * fwidth(distance), 0.0001);
+            return smoothstep(-feather, feather, distance);
+        }
+
+        float ShopDialSector(float3 positionWS, float3 normalWS)
+        {
+            if (_Elapsed <= 0.0 || dot(normalWS, _DialForward.xyz) < 0.5)
+                return 0.0;
+            if (_Elapsed >= 1.0)
+                return 1.0;
+
+            // 表盘顶面的原始 UV 没有展开，改用钟表本地空间投影。
+            float3 position = mul(_ClockWorldToLocal, float4(positionWS, 1.0)).xyz - _DialCenter.xyz;
+            float2 dial = float2(dot(position, _DialRight.xyz), dot(position, _DialUp.xyz));
+            float sine;
+            float cosine;
+            sincos(_Elapsed * 6.28318530718, sine, cosine);
+            float start = ShopSectorEdge(dial.x);
+            float end = ShopSectorEdge(dot(dial, float2(-cosine, sine)));
+            return _Elapsed <= 0.5 ? min(start, end) : max(start, end);
+        }
+
+        float3 ShopBaseColor(float2 uv, float3 positionWS, float3 normalWS)
         {
             float4 sampleColor = ShopSampleBaseMap(uv);
             [branch]
             if (_AlphaClip > 0.5)
                 ShopClipSampleAlpha(sampleColor.a);
+
+            [branch]
+            if (_DialSectorEnabled > 0.5)
+                return lerp(float3(1.0, 1.0, 1.0), _BaseColor.rgb, ShopDialSector(positionWS, normalWS));
 
             float3 surfaceColor = _BaseColor.rgb;
             [branch]
@@ -707,7 +744,7 @@ Shader "Shift/商店二分"
             float4 ShopFragment(ShopVarying input) : SV_Target
             {
                 float3 normal = normalize(input.normalWS);
-                float3 baseColor = ShopBaseColor(input.uv);
+                float3 baseColor = ShopBaseColor(input.uv, input.positionWS, input.normalWS);
                 float3 emission = tex2D(_EmissionMap, TRANSFORM_TEX(input.uv, _EmissionMap)).rgb * _EmissionColor.rgb;
                 float3 dark = ShopDarkColor(baseColor);
                 float fade = ShopDepthFade(input.eyeDepth);
@@ -840,7 +877,8 @@ Shader "Shift/商店二分"
                 float visibility = UnityComputeForwardShadows(float2(0, 0), input.positionWS, input.screenPos);
                 float coverage = ShopBuiltInCoverage(input.positionWS, normalize(input.normalWS), lightColor, attenuation);
                 float incident = max(lightColor.r, max(lightColor.g, lightColor.b)) * attenuation;
-                float3 lamp = ShopBaseColor(input.uv) * lightColor * ShopLightGain(incident) * max(0.0, _LightColorGain);
+                float3 lamp = ShopBaseColor(input.uv, input.positionWS, input.normalWS) * lightColor *
+                    ShopLightGain(incident) * max(0.0, _LightColorGain);
                 return float4(lamp, coverage * visibility * ShopDepthFade(input.eyeDepth));
             #else
                 return 0.0;

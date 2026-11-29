@@ -10,6 +10,10 @@ namespace ShiftGoods
         private static readonly int TimeParameter = Animator.StringToHash("Time");
         private static readonly int ElapsedProperty = Shader.PropertyToID("_Elapsed");
         private static readonly int ClockMatrixProperty = Shader.PropertyToID("_ClockWorldToLocal");
+        private static readonly int DialCenterProperty = Shader.PropertyToID("_DialCenter");
+        private static readonly int DialRightProperty = Shader.PropertyToID("_DialRight");
+        private static readonly int DialUpProperty = Shader.PropertyToID("_DialUp");
+        private static readonly int DialForwardProperty = Shader.PropertyToID("_DialForward");
 
         [SerializeField] private Animator animator;
         [SerializeField] private Transform handBone;
@@ -23,6 +27,7 @@ namespace ShiftGoods
         private Quaternion handBindRotation;
         private Quaternion modelToFace;
         private Vector3 handAxis;
+        private Vector3 dialRight;
         private float elapsed;
         private bool hasFacedCamera;
 
@@ -38,11 +43,8 @@ namespace ShiftGoods
             handBindRotation = handBone.localRotation;
             handAxis = handBone.InverseTransformDirection(transform.TransformDirection(faceForward)).normalized;
             modelToFace = Quaternion.Inverse(Quaternion.LookRotation(faceForward, faceUp));
+            dialRight = Vector3.Cross(faceForward, faceUp).normalized;
             dialProperties = new MaterialPropertyBlock();
-            dialRenderer.GetPropertyBlock(dialProperties);
-            dialProperties.SetVector("_DialCenter", dialCenter);
-            dialProperties.SetVector("_DialRight", Vector3.Cross(faceForward, faceUp).normalized);
-            dialProperties.SetVector("_DialUp", faceUp);
             Present(null, 0f);
         }
 
@@ -76,8 +78,13 @@ namespace ShiftGoods
             }
 
             RotateHand();
+            dialRenderer.GetPropertyBlock(dialProperties);
             dialProperties.SetFloat(ElapsedProperty, elapsed);
             dialProperties.SetMatrix(ClockMatrixProperty, transform.worldToLocalMatrix);
+            dialProperties.SetVector(DialCenterProperty, dialCenter);
+            dialProperties.SetVector(DialRightProperty, dialRight);
+            dialProperties.SetVector(DialUpProperty, faceUp);
+            dialProperties.SetVector(DialForwardProperty, transform.TransformDirection(faceForward));
             dialRenderer.SetPropertyBlock(dialProperties);
         }
 
