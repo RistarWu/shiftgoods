@@ -55,6 +55,7 @@ namespace ShiftGoods
         private RollableProduct highlightedProduct;
         private Vector3 movement;
         private float verticalMovement;
+        private float portalCooldownUntil;
         private float yaw;
         private float pitch;
         private float cameraArmLength;
@@ -346,7 +347,7 @@ namespace ShiftGoods
                 Vector3 start = bounds.center + direction * clearance;
                 start.y = bounds.max.y + 1f;
 
-                if (!TryFindExitFloor(new Ray(start, Vector3.down), bounds.size.y + 3f, out RaycastHit floor)
+                if (!TryFindExitFloor(new Ray(start, Vector3.down), bounds.size.y + 3f, out RaycastHit floor, possessed.Body)
                     || Vector3.Angle(Vector3.up, floor.normal) > avatar.slopeLimit)
                     continue;
 
@@ -356,6 +357,61 @@ namespace ShiftGoods
 
                 ReturnToAvatar(position);
                 return true;
+            }
+
+            return false;
+        }
+
+        internal bool TryUsePortal(Pose exit, Bounds opening, Quaternion turn, float cooldown)
+        {
+            if (!isActiveAndEnabled || possessed != null || !avatar.enabled || Time.fixedTime < portalCooldownUntil)
+                return false;
+
+            Vector3 normal = exit.rotation * Vector3.forward;
+            bool floorPortal = normal.y > 0.65f;
+            Vector3 cameraForward = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+            Vector3 cameraHeading = Vector3.ProjectOnPlane(turn * cameraForward, Vector3.up);
+            Vector3 preferred = floorPortal ? cameraHeading : Vector3.ProjectOnPlane(normal, Vector3.up);
+            if (preferred.sqrMagnitude < 0.01f)
+                preferred = Vector3.ProjectOnPlane(exit.rotation * Vector3.up, Vector3.up);
+            preferred.Normalize();
+
+            Bounds avatarBounds = avatar.bounds;
+            float footOffset = transform.position.y - avatarBounds.min.y;
+            float radius = Mathf.Max(avatarBounds.extents.x, avatarBounds.extents.z);
+            int directions = floorPortal ? 8 : 5;
+            for (int side = 0; side < directions; side++)
+            {
+                // Search around a floor opening, or within the space in front of a wall opening.
+                int angleStep = side % 2 == 0 ? -side / 2 : (side + 1) / 2;
+                Vector3 direction = Quaternion.Euler(0f, angleStep * (floorPortal ? 45f : 30f), 0f) * preferred;
+                float edge = Mathf.Abs(direction.x) * opening.extents.x + Mathf.Abs(direction.z) * opening.extents.z;
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    Vector3 position = opening.center + direction * (edge + radius + 0.08f + attempt * 0.25f);
+                    position.y = exit.position.y + footOffset + (floorPortal ? 0.04f : -avatarBounds.extents.y);
+                    var groundProbe = new Ray(position + Vector3.up * (avatarBounds.size.y + 0.08f), Vector3.down);
+                    if (TryFindExitFloor(groundProbe, avatarBounds.size.y + 0.48f, out RaycastHit floor) &&
+                        Vector3.Angle(Vector3.up, floor.normal) <= avatar.slopeLimit)
+                        position.y = Mathf.Max(position.y, floor.point.y + footOffset + 0.04f);
+                    if (AvatarWouldOverlap(position))
+                        continue;
+
+                    Vector3 facing = Vector3.ProjectOnPlane(turn * transform.forward, Vector3.up);
+                    if (facing.sqrMagnitude < 0.01f)
+                        facing = direction;
+                    if (cameraHeading.sqrMagnitude < 0.01f)
+                        cameraHeading = direction;
+
+                    portalCooldownUntil = Time.fixedTime + cooldown;
+                    avatar.enabled = false;
+                    transform.SetPositionAndRotation(position, Quaternion.LookRotation(facing, Vector3.up));
+                    avatar.enabled = true;
+                    yaw = Mathf.Atan2(cameraHeading.x, cameraHeading.z) * Mathf.Rad2Deg;
+                    cameraArmLength = cameraDistance;
+                    turnVelocity = 0f;
+                    return true;
+                }
             }
 
             return false;
@@ -389,7 +445,14 @@ namespace ShiftGoods
             float halfHeight = Mathf.Max(0f, avatar.height * 0.5f - radius);
             Vector3 center = position + avatar.center;
             Vector3 vertical = Vector3.up * halfHeight;
-            return Physics.CheckCapsule(center - vertical, center + vertical, radius, ~0, QueryTriggerInteraction.Ignore);
+            int count = Physics.OverlapCapsuleNonAlloc(center - vertical, center + vertical, radius, overlapBuffer,
+                ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                if (overlapBuffer[i] != avatar)
+                    return true;
+            }
+            return count == overlapBuffer.Length;
         }
 
         private void ReturnToAvatar(Vector3 position)
@@ -400,7 +463,7 @@ namespace ShiftGoods
             SetAvatarVisible(true);
         }
 
-        private bool TryFindExitFloor(Ray ray, float distance, out RaycastHit closest)
+        private bool TryFindExitFloor(Ray ray, float distance, out RaycastHit closest, Rigidbody ignoredBody = null)
         {
             int count = Physics.RaycastNonAlloc(ray, exitFloorHits, distance, ~0, QueryTriggerInteraction.Ignore);
             RaycastHit[] hits = exitFloorHits;
@@ -415,7 +478,7 @@ namespace ShiftGoods
             for (int i = 0; i < count; i++)
             {
                 RaycastHit hit = hits[i];
-                if (hit.collider == avatar || hit.rigidbody == possessed.Body)
+                if (hit.collider == avatar || (ignoredBody && hit.rigidbody == ignoredBody))
                     continue;
 
                 if (hit.distance < nearestDistance)

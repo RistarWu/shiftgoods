@@ -190,9 +190,20 @@ namespace ShiftGoods
 
         private void TryTransfer(Collider other)
         {
+            if (!isActiveAndEnabled || !partner || partner == this || !partner.isActiveAndEnabled)
+                return;
+
+            if (other is CharacterController && other.TryGetComponent(out PossessionController player))
+            {
+                var exit = new Pose(partner.Body.position, partner.Body.rotation);
+                var opening = partner.GetComponent<BoxCollider>();
+                if (opening && player.TryUsePortal(exit, opening.bounds, TurnToPartner(), TransferCooldown))
+                    FlashPair();
+                return;
+            }
+
             Rigidbody enteringBody = other.attachedRigidbody;
-            if (!isActiveAndEnabled || !partner || partner == this || !partner.isActiveAndEnabled ||
-                !enteringBody || !enteringBody.TryGetComponent(out RollableProduct cargo) ||
+            if (!enteringBody || !enteringBody.TryGetComponent(out RollableProduct cargo) ||
                 !cargo.CanBecomeDynamic || cargo.IsCarried || cargo.PortalCooldownUntil > Time.fixedTime)
                 return;
 
@@ -202,7 +213,7 @@ namespace ShiftGoods
                 return;
 
             // Turn incoming velocity toward the destination's outward direction.
-            Quaternion turn = partner.Body.rotation * HalfTurn * Quaternion.Inverse(Body.rotation);
+            Quaternion turn = TurnToPartner();
             Vector3 velocity = turn * enteringBody.linearVelocity;
             velocity += front * Mathf.Max(0f, 0.9f - Vector3.Dot(velocity, front));
             if (front.y > 0.65f)
@@ -218,6 +229,13 @@ namespace ShiftGoods
             enteringBody.linearVelocity = velocity;
             enteringBody.angularVelocity = turn * enteringBody.angularVelocity;
             enteringBody.WakeUp();
+            FlashPair();
+        }
+
+        private Quaternion TurnToPartner() => partner.Body.rotation * HalfTurn * Quaternion.Inverse(Body.rotation);
+
+        private void FlashPair()
+        {
             flashRemaining = FlashDuration;
             partner.flashRemaining = FlashDuration;
         }

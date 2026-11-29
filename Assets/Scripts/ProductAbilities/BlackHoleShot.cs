@@ -5,6 +5,8 @@ namespace ShiftGoods
     [RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
     public sealed class BlackHoleShot : MonoBehaviour
     {
+        internal const float FlightSeconds = 3f;
+
         [SerializeField] private BlackHoleField fieldPrefab;
 
         private RollableProduct owner;
@@ -21,7 +23,7 @@ namespace ShiftGoods
             }
 
             GetComponent<Rigidbody>().linearVelocity = velocity;
-            Destroy(gameObject, 3f);
+            Destroy(gameObject, FlightSeconds);
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -31,7 +33,7 @@ namespace ShiftGoods
 
             detonated = true;
             ContactPoint hit = collision.GetContact(0);
-            Vector3 center = hit.point + hit.normal * 0.20f + Vector3.up * 0.95f;
+            Vector3 center = hit.point + hit.normal * 0.32f;
             Instantiate(fieldPrefab, center, Quaternion.identity).Initialize(owner);
             Destroy(gameObject);
         }
