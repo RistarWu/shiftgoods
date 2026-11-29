@@ -29,16 +29,8 @@ namespace ShiftGoods
                 : Body.worldCenterOfMass + rotation * new Vector3(0f, 0.15f, 0.53f);
             Vector3 forward = rotation * localForward;
             UseAirflow(held, nozzle, forward);
-            MUSIC.SetFanSound(held);
             if (held)
                 MoveObjectsInCone(nozzle, forward, false);
         }
-
-        public override void StopUsing()
-        {
-            MUSIC.SetFanSound(false);
-            base.StopUsing();
-        }
     }
 }
-

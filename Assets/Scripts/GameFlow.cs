@@ -31,9 +31,6 @@ namespace ShiftGoods
         [SerializeField] private Texture2D completionArt;
         [SerializeField] private Texture2D nextLevelButton;
         [SerializeField] private Texture2D tutorArt;
-        [SerializeField] private Texture2D failureArt;
-        [SerializeField] private Texture2D failureHomeButton;
-        [SerializeField] private Texture2D failureRetryButton;
         [SerializeField] private Texture2D[] scoreDigits;
         [SerializeField] private GameObject countdownClockPrefab;
         [SerializeField] private Vector3 firstLevelClockPosition = new Vector3(-3.05f, 0.25f, -1.94f);
@@ -56,12 +53,9 @@ namespace ShiftGoods
         private bool navigating;
         private bool roundActive;
         private bool showCompletion;
-        private bool showFailure;
         private bool showTutorial;
         private bool pendingTutorial;
         private bool nextLevelRequested;
-        private enum FailureChoice { None, Home, Retry }
-        private FailureChoice failureChoice;
         private Panel panel;
         private readonly List<PossessionController> pausedPlayers = new List<PossessionController>();
         private GUIStyle heading;
@@ -72,7 +66,6 @@ namespace ShiftGoods
         private Texture2D menuShade;
         private 倒计时钟表 countdownClock;
         private CheckoutZone checkout;
-        private LevelScoreGoals scoreGoals;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -108,17 +101,12 @@ namespace ShiftGoods
             sceneName = scene.name;
             panel = Panel.Main;
             menuElapsed = 0f;
-            showCompletion = false;
-            showFailure = false;
-            nextLevelRequested = false;
-            failureChoice = FailureChoice.None;
             bool levelScene = sceneName == FirstLevel || sceneName == SecondLevel || sceneName == ThirdLevel;
             showTutorial = pendingTutorial && sceneName == FirstLevel;
             pendingTutorial = false;
             roundActive = levelScene && !showTutorial;
             roundDuration = levelScene ? Mathf.Max(1f, LevelSeconds(sceneName)) : 0f;
             remaining = roundDuration;
-            BindScoreGoals();
             BindRoundClock(scene);
             BindCheckout(scene);
             if (showTutorial)
@@ -182,30 +170,6 @@ namespace ShiftGoods
             if (level == FirstLevel) return firstLevelSeconds;
             if (level == SecondLevel) return secondLevelSeconds;
             return thirdLevelSeconds;
-        }
-
-        private void BindScoreGoals()
-        {
-            scoreGoals = FindFirstObjectByType<LevelScoreGoals>();
-        }
-
-        private int WinScoreForCurrentLevel()
-        {
-            if (scoreGoals != null)
-                return scoreGoals.RequiredScore;
-            if (sceneName == FirstLevel) return 20;
-            if (sceneName == SecondLevel) return 30;
-            if (sceneName == ThirdLevel) return 40;
-            return 0;
-        }
-
-        private static string NextLevelAfter(string level)
-        {
-            if (level == FirstLevel)
-                return SecondLevel;
-            if (level == SecondLevel && Application.CanStreamedLevelBeLoaded(ThirdLevel))
-                return ThirdLevel;
-            return EndingScene;
         }
 
         private void BindCheckout(Scene scene)
@@ -284,53 +248,10 @@ namespace ShiftGoods
             if (countdownClock)
                 countdownClock.SetTime(remaining, roundDuration);
             if (remaining <= 0f)
-                EndRoundByScore();
-        }
-
-        private void EndRoundByScore()
-        {
-            roundActive = false;
-            int score = CurrentScore();
-            int goal = WinScoreForCurrentLevel();
-            if (score >= goal)
-                GoTo(NextLevelAfter(sceneName), true);
-            else
-                StartCoroutine(ShowFailedGameOver());
-        }
-
-        private IEnumerator ShowFailedGameOver()
-        {
-            if (navigating)
-                yield break;
-
-            navigating = true;
-            float originalTimeScale = Time.timeScale;
-            PausePlayers();
-            Time.timeScale = 0f;
-            showFailure = true;
-            failureChoice = FailureChoice.None;
-            completedAt = Time.unscaledTime;
-            MUSIC.PlayFailureSound();
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            while (failureChoice == FailureChoice.None)
-                yield return null;
-            showFailure = false;
-
-            string destination = failureChoice == FailureChoice.Retry ? sceneName : MenuScene;
-            int count = transitionFrames?.Length ?? 0;
-            int middle = count / 2;
-            yield return AnimateTransition(0, middle);
-            var load = SceneManager.LoadSceneAsync(destination, LoadSceneMode.Single);
-            yield return load;
-            yield return AnimateTransition(middle, count);
-            transitionFrame = -1;
-            Time.timeScale = originalTimeScale;
-            foreach (var player in pausedPlayers)
-                if (player != null)
-                    player.enabled = true;
-            pausedPlayers.Clear();
-            navigating = false;
+            {
+                roundActive = false;
+                GoTo(sceneName == FirstLevel ? SecondLevel : EndingScene, true);
+            }
         }
 
         private void GoTo(string destination, bool completed = false)
@@ -356,7 +277,6 @@ namespace ShiftGoods
                 showCompletion = true;
                 nextLevelRequested = false;
                 completedAt = Time.unscaledTime;
-                MUSIC.PlaySuccessSound();
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
                 while (!nextLevelRequested)
@@ -417,8 +337,7 @@ namespace ShiftGoods
         {
             bool menu = sceneName == MenuScene;
             bool ending = sceneName == EndingScene;
-            if (!menu && !ending && !roundActive && !showCompletion && !showFailure
-                && !showTutorial && transitionFrame < 0)
+            if (!menu && !ending && !roundActive && !showCompletion && !showTutorial && transitionFrame < 0)
                 return;
 
             float scale = Mathf.Min(Screen.width / Display.width, Screen.height / Display.height);
@@ -438,14 +357,12 @@ namespace ShiftGoods
                 DrawTutorial();
             if (showCompletion)
                 DrawCompletion();
-            if (showFailure)
-                DrawFailure();
             if (roundActive && !navigating)
             {
                 DrawTimer();
                 DrawScore();
             }
-            else if (showCompletion || showFailure)
+            else if (showCompletion)
             {
                 DrawScore();
             }
@@ -623,41 +540,6 @@ namespace ShiftGoods
                 nextLevelRequested = true;
         }
 
-        private void DrawFailure()
-        {
-            float t = Mathf.Clamp01((Time.unscaledTime - completedAt) / 0.30f);
-            float size = Mathf.SmoothStep(0.55f, 1f, t);
-            Paint(Display, new Color(0.03f, 0.015f, 0.13f, 0.57f * t));
-
-            const float buttonWidth = 400f;
-            const float buttonHeight = 112f;
-            const float gap = 40f;
-            const float buttonGap = 12f;
-
-            float artW = 920f * size;
-            float artH = 600f * size;
-            float artX = 960f - artW * 0.5f;
-            float artY = 16f + (1f - size) * 40f;
-            if (failureArt != null)
-                DrawArt(new Rect(artX, artY, artW, artH), failureArt);
-            else
-                GUI.Label(new Rect(artX, artY, artW, artH), "FAILED!", heading);
-
-            if (t < 0.85f)
-                return;
-
-            float buttonsTop = Mathf.Min(artY + artH + buttonGap, Display.height - buttonHeight - 20f);
-            float pairWidth = buttonWidth * 2f + gap;
-            float homeX = 960f - pairWidth * 0.5f;
-            var homeRect = new Rect(homeX, buttonsTop, buttonWidth, buttonHeight);
-            var retryRect = new Rect(homeX + buttonWidth + gap, buttonsTop, buttonWidth, buttonHeight);
-
-            if (DrawButton(homeRect, failureHomeButton, "HOME", true))
-                failureChoice = FailureChoice.Home;
-            if (DrawButton(retryRect, failureRetryButton, "RETRY", true))
-                failureChoice = FailureChoice.Retry;
-        }
-
         private bool DrawButton(Rect rect, Texture2D image, string text, bool forceInteractable = false)
         {
             bool interactable = forceInteractable || !navigating;
@@ -689,10 +571,7 @@ namespace ShiftGoods
             }
 
             GUI.matrix = previousMatrix;
-            bool clicked = interactable && GUI.Button(rect, GUIContent.none, GUIStyle.none);
-            if (clicked)
-                MUSIC.PlayButtonSound();
-            return clicked;
+            return interactable && GUI.Button(rect, GUIContent.none, GUIStyle.none);
         }
 
         private static void DrawArt(Rect rect, Texture2D texture)

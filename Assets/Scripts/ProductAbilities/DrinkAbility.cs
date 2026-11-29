@@ -25,11 +25,6 @@ namespace ShiftGoods
         public override void Step(Vector3 movement, Ray aim, bool pressed, bool held)
         {
             base.Step(movement, aim, pressed, held);
-
-            bool moving = movement.sqrMagnitude > 0.001f
-                || Horizontal(Body.linearVelocity).sqrMagnitude > 0.04f;
-            MUSIC.SetDrinkSound(moving);
-
             if (DropsRemaining == 0 || (!pressed && !held) || Time.fixedTime < nextDropTime
                 || dropPrefab == null || bottleMouth == null)
                 return;
@@ -40,11 +35,5 @@ namespace ShiftGoods
             drop.GetComponent<Rigidbody>().linearVelocity = velocity;
             DropsRemaining--;
         }
-
-        public override void StopUsing()
-        {
-            MUSIC.SetDrinkSound(false);
-        }
     }
 }
-
