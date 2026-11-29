@@ -78,6 +78,7 @@ public static class DSHBatch
                 case "outline": SetOutline(tag == "on"); break;
                 case "dumpoutline": DumpOutline(tag); break;
                 case "convert": ConvertMaterials(); break;
+                case "bh": CosmicPortalBlackHole.Run(tag); break;
                 case "all": Setup(); Status(); Capture(tag); break;
                 default: Debug.LogError($"[DSHBatch] unknown step '{step}'"); break;
             }
