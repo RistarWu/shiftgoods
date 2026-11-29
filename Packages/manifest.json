@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "com.gamelovers.mcp-unity": "https://github.com/CoderGamester/mcp-unity.git#0e9fdb65b3ccf695c1b1be59f5faaf7bd148e9b7",
+    "com.unity.2d.sprite": "1.0.0",
     "com.unity.multiplayer.center": "1.0.1",
     "com.unity.postprocessing": "3.5.4",
     "com.unity.render-pipelines.universal": "17.3.0",

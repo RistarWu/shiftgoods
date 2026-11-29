@@ -1941,6 +1941,10 @@ MonoBehaviour:
   - {fileID: 1620857996}
   totalLabel: {fileID: 521019539}
   awardLabel: {fileID: 880207443}
+  singleScoreEffect: {fileID: 8684674506542495675, guid: ff302162abf89ef408858a62e62cf603, type: 3}
+  multiScoreEffect: {fileID: 6759289653287600719, guid: 79156f0fc639a8b4da5abef3e700a746, type: 3}
+  effectHeight: 0.05
+  effectScale: 0.4
 --- !u!65 &567349117
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.GameFlow
   firstLevelSeconds: 60
   secondLevelSeconds: 60
+  thirdLevelSeconds: 60
   menuFramesPerSecond: 30
   transitionFramesPerSecond: 30
   completionSeconds: 1.65
@@ -249,7 +250,20 @@ MonoBehaviour:
   creditsButton: {fileID: 2800000, guid: 0b36435cbd37abd44b95cde7d2816be3, type: 3}
   optionsButton: {fileID: 2800000, guid: daff2eded5bf4d0439c2ba8e6ec3f76d, type: 3}
   quitButton: {fileID: 2800000, guid: c0e4bf39686867d45b57eb3958c18c6a, type: 3}
-  completionArt: {fileID: 2800000, guid: 7e15830390ac78c4d989498871bc0493, type: 3}
+  completionArt: {fileID: 2800000, guid: ed7246b581f3f2e40a85d1e934af97a7, type: 3}
+  nextLevelButton: {fileID: 2800000, guid: 6b86778f8efa2f54d82455767f073adf, type: 3}
+  scoreDigits:
+  - {fileID: 2800000, guid: f91dca9fc9cf4d832fe3910f0cee7a23, type: 3}
+  - {fileID: 2800000, guid: c54b0c8818f878e8b71ecd5b2d18b09b, type: 3}
+  - {fileID: 2800000, guid: 671ed5ff3594387e1d5cc9835e614daf, type: 3}
+  - {fileID: 2800000, guid: 4998fade582d9a76ce5d18f67100ab53, type: 3}
+  - {fileID: 2800000, guid: 6d6fbb6bac1c0b04e3400a0cd7b7a76c, type: 3}
+  - {fileID: 2800000, guid: 40db38796e969017ccfd7e51437cfd9b, type: 3}
+  - {fileID: 2800000, guid: bc974c151faa5f6e341c5f40c88a3534, type: 3}
+  - {fileID: 2800000, guid: 36750ff18408ed1d7013f44c71df2605, type: 3}
+  - {fileID: 2800000, guid: a5f355c566023a8952f1c8984e921cf8, type: 3}
+  - {fileID: 2800000, guid: 261486c9701aecd1f56f5d2695fbaef1, type: 3}
   countdownClockPrefab: {fileID: 8372155820653374263, guid: 08ae0ec4ff7cc3f4b8ce2e29f591498b, type: 3}
   firstLevelClockPosition: {x: -3.05, y: 0.25, z: -1.94}
   secondLevelClockPosition: {x: -15.64, y: 1.12, z: -4.35}
+  thirdLevelClockPosition: {x: -3.05, y: 0.25, z: -1.94}

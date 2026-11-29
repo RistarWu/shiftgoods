@@ -10,10 +10,12 @@ namespace ShiftGoods
         public const string MenuScene = "MainMenu";
         public const string FirstLevel = "L1";
         public const string SecondLevel = "L2";
+        public const string ThirdLevel = "L3";
         public const string EndingScene = "Ending";
 
         [SerializeField, Min(1)] private float firstLevelSeconds = 60f;
         [SerializeField, Min(1)] private float secondLevelSeconds = 60f;
+        [SerializeField, Min(1)] private float thirdLevelSeconds = 60f;
         [SerializeField, Min(1)] private float menuFramesPerSecond = 30f;
         [SerializeField, Min(1)] private float transitionFramesPerSecond = 30f;
         [SerializeField, Min(0.35f)] private float completionSeconds = 1.65f;
@@ -26,9 +28,12 @@ namespace ShiftGoods
         [SerializeField] private Texture2D optionsButton;
         [SerializeField] private Texture2D quitButton;
         [SerializeField] private Texture2D completionArt;
+        [SerializeField] private Texture2D nextLevelButton;
+        [SerializeField] private Texture2D[] scoreDigits;
         [SerializeField] private GameObject countdownClockPrefab;
         [SerializeField] private Vector3 firstLevelClockPosition = new Vector3(-3.05f, 0.25f, -1.94f);
         [SerializeField] private Vector3 secondLevelClockPosition = new Vector3(-15.64f, 1.12f, -4.35f);
+        [SerializeField] private Vector3 thirdLevelClockPosition = new Vector3(-3.05f, 0.25f, -1.94f);
 
         private enum Panel { Main, Credits, Options, Quit }
         private const string MasterVolume = "ShiftGoods.MasterVolume";
@@ -46,6 +51,7 @@ namespace ShiftGoods
         private bool navigating;
         private bool roundActive;
         private bool showCompletion;
+        private bool nextLevelRequested;
         private Panel panel;
         private readonly List<PossessionController> pausedPlayers = new List<PossessionController>();
         private GUIStyle heading;
@@ -55,12 +61,14 @@ namespace ShiftGoods
         private GUIStyle volumeThumb;
         private Texture2D menuShade;
         private 倒计时钟表 countdownClock;
+        private CheckoutZone checkout;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
         {
             Scene scene = SceneManager.GetActiveScene();
-            if (scene.name != MenuScene && scene.name != EndingScene && scene.name != FirstLevel && scene.name != SecondLevel)
+            if (scene.name != MenuScene && scene.name != EndingScene
+                && scene.name != FirstLevel && scene.name != SecondLevel && scene.name != ThirdLevel)
                 return;
             GameFlow prefab = Resources.Load<GameObject>("SpaceSnatcherFlow")?.GetComponent<GameFlow>();
             if (prefab != null)
@@ -89,12 +97,11 @@ namespace ShiftGoods
             sceneName = scene.name;
             panel = Panel.Main;
             menuElapsed = 0f;
-            roundActive = sceneName == FirstLevel || sceneName == SecondLevel;
-            roundDuration = roundActive
-                ? Mathf.Max(1f, sceneName == FirstLevel ? firstLevelSeconds : secondLevelSeconds)
-                : 0f;
+            roundActive = sceneName == FirstLevel || sceneName == SecondLevel || sceneName == ThirdLevel;
+            roundDuration = roundActive ? Mathf.Max(1f, LevelSeconds(sceneName)) : 0f;
             remaining = roundDuration;
             BindRoundClock(scene);
+            BindCheckout(scene);
             if (roundActive && navigating)
                 PausePlayers();
             if (!roundActive && (sceneName == MenuScene || sceneName == EndingScene))
@@ -102,6 +109,45 @@ namespace ShiftGoods
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
             }
+        }
+
+        private float LevelSeconds(string level)
+        {
+            if (level == FirstLevel) return firstLevelSeconds;
+            if (level == SecondLevel) return secondLevelSeconds;
+            return thirdLevelSeconds;
+        }
+
+        private void BindCheckout(Scene scene)
+        {
+            checkout = null;
+            if (!roundActive)
+                return;
+
+            // Levels can contain duplicate CheckoutZone components; keep the one that is
+            // actively scoring so the HUD matches the counter TextMesh.
+            CheckoutZone[] zones = FindObjectsByType<CheckoutZone>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < zones.Length; i++)
+            {
+                CheckoutZone zone = zones[i];
+                if (zone == null || !zone.isActiveAndEnabled)
+                    continue;
+                if (checkout == null || zone.Score > checkout.Score)
+                    checkout = zone;
+            }
+        }
+
+        private int CurrentScore()
+        {
+            int score = 0;
+            CheckoutZone[] zones = FindObjectsByType<CheckoutZone>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < zones.Length; i++)
+            {
+                CheckoutZone zone = zones[i];
+                if (zone != null && zone.isActiveAndEnabled)
+                    score = Mathf.Max(score, zone.Score);
+            }
+            return score;
         }
 
         private void BindRoundClock(Scene scene)
@@ -119,7 +165,9 @@ namespace ShiftGoods
 
             if (!countdownClock && countdownClockPrefab)
             {
-                Vector3 position = sceneName == FirstLevel ? firstLevelClockPosition : secondLevelClockPosition;
+                Vector3 position = sceneName == FirstLevel ? firstLevelClockPosition
+                    : sceneName == SecondLevel ? secondLevelClockPosition
+                    : thirdLevelClockPosition;
                 GameObject clock = Instantiate(countdownClockPrefab, position, Quaternion.identity);
                 SceneManager.MoveGameObjectToScene(clock, scene);
                 clock.transform.localScale *= 0.55f;
@@ -173,8 +221,12 @@ namespace ShiftGoods
                 PausePlayers();
                 Time.timeScale = 0f;
                 showCompletion = true;
+                nextLevelRequested = false;
                 completedAt = Time.unscaledTime;
-                yield return new WaitForSecondsRealtime(completionSeconds);
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                while (!nextLevelRequested)
+                    yield return null;
                 showCompletion = false;
             }
 
@@ -249,8 +301,15 @@ namespace ShiftGoods
                 DrawMenu(ending);
             if (showCompletion)
                 DrawCompletion();
-            if ((roundActive && !navigating) || showCompletion)
+            if (roundActive && !navigating)
+            {
                 DrawTimer();
+                DrawScore();
+            }
+            else if (showCompletion)
+            {
+                DrawScore();
+            }
             if (transitionFrame >= 0 && transitionFrames[transitionFrame] != null)
                 GUI.DrawTexture(Display, transitionFrames[transitionFrame], ScaleMode.ScaleAndCrop, true);
 
@@ -343,20 +402,81 @@ namespace ShiftGoods
             GUI.Label(rect, $"{seconds / 60:00}:{seconds % 60:00}", timer);
         }
 
+        private void DrawScore()
+        {
+            if (scoreDigits == null || scoreDigits.Length < 10)
+                return;
+
+            int score = CurrentScore();
+            string text = score.ToString();
+            const float digitHeight = 92f;
+            const float overlap = 10f;
+            float totalWidth = 0f;
+            for (int i = 0; i < text.Length; i++)
+            {
+                Texture2D digit = scoreDigits[text[i] - '0'];
+                if (digit == null)
+                    continue;
+                float width = digitHeight * digit.width / Mathf.Max(1, digit.height);
+                totalWidth += width - (i > 0 ? overlap : 0f);
+            }
+
+            float x = Display.width - 36f - totalWidth;
+            const float y = 18f;
+            for (int i = 0; i < text.Length; i++)
+            {
+                Texture2D digit = scoreDigits[text[i] - '0'];
+                if (digit == null)
+                    continue;
+                float width = digitHeight * digit.width / Mathf.Max(1, digit.height);
+                GUI.DrawTexture(new Rect(x, y, width, digitHeight), digit, ScaleMode.ScaleToFit, true);
+                x += width - overlap;
+            }
+        }
+
         private void DrawCompletion()
         {
             float t = Mathf.Clamp01((Time.unscaledTime - completedAt) / 0.30f);
             float size = Mathf.SmoothStep(0.55f, 1f, t);
             Paint(Display, new Color(0.03f, 0.015f, 0.13f, 0.57f * t));
+
+            float artW = 980f * size;
+            float artH = 650f * size;
+            float artX = 960f - artW * 0.5f;
+            float artY = 40f + (1f - size) * 50f;
             if (completionArt != null)
-                DrawArt(new Rect(960f - 580f * size, 540f - 385f * size, 1160f * size, 770f * size), completionArt);
+                DrawArt(new Rect(artX, artY, artW, artH), completionArt);
             else
-                GUI.Label(Display, "CONGRATULATIONS!", heading);
+                GUI.Label(new Rect(artX, artY, artW, artH), "CONGRATULATIONS!", heading);
+
+            if (t < 0.85f)
+                return;
+
+            const float buttonWidth = 560f;
+            const float buttonHeight = 150f;
+            float buttonY = Mathf.Min(artY + artH + 8f, Display.height - buttonHeight - 20f);
+            var nextRect = new Rect(960f - buttonWidth * 0.5f, buttonY, buttonWidth, buttonHeight);
+            if (DrawButton(nextRect, nextLevelButton, "NEXT LEVEL", true))
+                nextLevelRequested = true;
         }
 
-        private bool DrawButton(Rect rect, Texture2D image, string text)
+        private bool DrawButton(Rect rect, Texture2D image, string text, bool forceInteractable = false)
         {
-            bool hover = !navigating && rect.Contains(Event.current.mousePosition);
+            bool interactable = forceInteractable || !navigating;
+            bool hover = interactable && rect.Contains(Event.current.mousePosition);
+            Matrix4x4 previousMatrix = GUI.matrix;
+            if (hover && image != null)
+            {
+                Vector2 pivot = rect.center;
+                float hoverScale = forceInteractable ? 1.14f : 1.1f;
+                float hoverTilt = forceInteractable ? 0f
+                    : ((Mathf.FloorToInt(rect.y * 0.01f) & 1) == 0 ? -4.5f : 4.5f);
+                GUI.matrix = previousMatrix
+                    * Matrix4x4.TRS(pivot, Quaternion.identity, Vector3.one)
+                    * Matrix4x4.TRS(Vector3.zero, Quaternion.Euler(0f, 0f, hoverTilt), Vector3.one * hoverScale)
+                    * Matrix4x4.TRS(-pivot, Quaternion.identity, Vector3.one);
+            }
+
             if (image != null)
             {
                 Color previous = GUI.color;
@@ -369,7 +489,9 @@ namespace ShiftGoods
                 Paint(rect, hover ? new Color(0.43f, 0.32f, 0.75f) : new Color(0.28f, 0.19f, 0.58f));
                 GUI.Label(rect, text, label);
             }
-            return !navigating && GUI.Button(rect, GUIContent.none, GUIStyle.none);
+
+            GUI.matrix = previousMatrix;
+            return interactable && GUI.Button(rect, GUIContent.none, GUIStyle.none);
         }
 
         private static void DrawArt(Rect rect, Texture2D texture)
