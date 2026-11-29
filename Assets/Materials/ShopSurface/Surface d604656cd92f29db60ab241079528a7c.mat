@@ -20,7 +20,7 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties: 
+  m_LockedProperties: _BaseMap
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -62,8 +62,8 @@ Material:
     - _TintBaseMap: 0
     - _UseTintMask: 0
     m_Colors:
-    - _BaseColor: {r: 0.5548803, g: 0.06406586, b: 0.019244522, a: 1}
-    - _EmissionColor: {r: 1, g: 0, b: 0, a: 1}
+    - _BaseColor: {r: 0.71383643, g: 0.9934508, b: 1, a: 1}
+    - _EmissionColor: {r: 0.016375832, g: 0.22449039, b: 0.57861626, a: 1}
     - _OutlineColor: {r: 0.04, g: 0.04, b: 0.04, a: 1}
     - _ShadowTint: {r: 0.25, g: 0.25, b: 0.25, a: 1}
   m_BuildTextureStacks: []

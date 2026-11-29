@@ -252,6 +252,7 @@ MonoBehaviour:
   quitButton: {fileID: 2800000, guid: c0e4bf39686867d45b57eb3958c18c6a, type: 3}
   completionArt: {fileID: 2800000, guid: ed7246b581f3f2e40a85d1e934af97a7, type: 3}
   nextLevelButton: {fileID: 2800000, guid: 6b86778f8efa2f54d82455767f073adf, type: 3}
+  tutorArt: {fileID: 2800000, guid: ca114558449144a428a17983bfc73467, type: 3}
   scoreDigits:
   - {fileID: 2800000, guid: f91dca9fc9cf4d832fe3910f0cee7a23, type: 3}
   - {fileID: 2800000, guid: c54b0c8818f878e8b71ecd5b2d18b09b, type: 3}

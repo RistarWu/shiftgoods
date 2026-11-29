@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Levels/MainMenu.unity
     guid: a4350d04110c2ef41bb6c7a82369eeb7
   - enabled: 1
+    path: Assets/Levels/L0.unity
+    guid: 55491577152b6cc488dc5de8711b3327
+  - enabled: 1
     path: Assets/Levels/L1.unity
     guid: 266776715e32209439f5fdea604d46be
   - enabled: 1

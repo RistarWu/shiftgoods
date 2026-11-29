@@ -8,6 +8,7 @@ namespace ShiftGoods
     public sealed class GameFlow : MonoBehaviour
     {
         public const string MenuScene = "MainMenu";
+        public const string IntroLevel = "L0";
         public const string FirstLevel = "L1";
         public const string SecondLevel = "L2";
         public const string ThirdLevel = "L3";
@@ -29,6 +30,7 @@ namespace ShiftGoods
         [SerializeField] private Texture2D quitButton;
         [SerializeField] private Texture2D completionArt;
         [SerializeField] private Texture2D nextLevelButton;
+        [SerializeField] private Texture2D tutorArt;
         [SerializeField] private Texture2D[] scoreDigits;
         [SerializeField] private GameObject countdownClockPrefab;
         [SerializeField] private Vector3 firstLevelClockPosition = new Vector3(-3.05f, 0.25f, -1.94f);
@@ -51,6 +53,8 @@ namespace ShiftGoods
         private bool navigating;
         private bool roundActive;
         private bool showCompletion;
+        private bool showTutorial;
+        private bool pendingTutorial;
         private bool nextLevelRequested;
         private Panel panel;
         private readonly List<PossessionController> pausedPlayers = new List<PossessionController>();
@@ -67,7 +71,7 @@ namespace ShiftGoods
         private static void Install()
         {
             Scene scene = SceneManager.GetActiveScene();
-            if (scene.name != MenuScene && scene.name != EndingScene
+            if (scene.name != MenuScene && scene.name != EndingScene && scene.name != IntroLevel
                 && scene.name != FirstLevel && scene.name != SecondLevel && scene.name != ThirdLevel)
                 return;
             GameFlow prefab = Resources.Load<GameObject>("SpaceSnatcherFlow")?.GetComponent<GameFlow>();
@@ -97,18 +101,68 @@ namespace ShiftGoods
             sceneName = scene.name;
             panel = Panel.Main;
             menuElapsed = 0f;
-            roundActive = sceneName == FirstLevel || sceneName == SecondLevel || sceneName == ThirdLevel;
-            roundDuration = roundActive ? Mathf.Max(1f, LevelSeconds(sceneName)) : 0f;
+            bool levelScene = sceneName == FirstLevel || sceneName == SecondLevel || sceneName == ThirdLevel;
+            showTutorial = pendingTutorial && sceneName == FirstLevel;
+            pendingTutorial = false;
+            roundActive = levelScene && !showTutorial;
+            roundDuration = levelScene ? Mathf.Max(1f, LevelSeconds(sceneName)) : 0f;
             remaining = roundDuration;
             BindRoundClock(scene);
             BindCheckout(scene);
-            if (roundActive && navigating)
+            if (showTutorial)
+            {
                 PausePlayers();
-            if (!roundActive && (sceneName == MenuScene || sceneName == EndingScene))
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+            else if (roundActive && navigating)
+            {
+                PausePlayers();
+            }
+
+            if (!roundActive && !showTutorial
+                && (sceneName == MenuScene || sceneName == EndingScene || sceneName == IntroLevel))
             {
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
             }
+        }
+
+        public void FinishIntro()
+        {
+            if (navigating)
+                return;
+            if (!Application.CanStreamedLevelBeLoaded(FirstLevel))
+            {
+                Debug.LogError($"Cannot load {FirstLevel}. Enable it in the build scene list.");
+                return;
+            }
+            pendingTutorial = true;
+            StartCoroutine(LoadWithoutTransition(FirstLevel));
+        }
+
+        private IEnumerator LoadWithoutTransition(string destination)
+        {
+            navigating = true;
+            yield return SceneManager.LoadSceneAsync(destination, LoadSceneMode.Single);
+            navigating = false;
+        }
+
+        private void BeginRoundFromTutorial()
+        {
+            if (!showTutorial)
+                return;
+
+            showTutorial = false;
+            roundActive = true;
+            remaining = roundDuration;
+            Scene scene = SceneManager.GetActiveScene();
+            BindRoundClock(scene);
+            BindCheckout(scene);
+            foreach (var player in pausedPlayers)
+                if (player != null)
+                    player.enabled = true;
+            pausedPlayers.Clear();
         }
 
         private float LevelSeconds(string level)
@@ -283,7 +337,7 @@ namespace ShiftGoods
         {
             bool menu = sceneName == MenuScene;
             bool ending = sceneName == EndingScene;
-            if (!menu && !ending && !roundActive && !showCompletion && transitionFrame < 0)
+            if (!menu && !ending && !roundActive && !showCompletion && !showTutorial && transitionFrame < 0)
                 return;
 
             float scale = Mathf.Min(Screen.width / Display.width, Screen.height / Display.height);
@@ -299,6 +353,8 @@ namespace ShiftGoods
 
             if (menu || ending)
                 DrawMenu(ending);
+            if (showTutorial)
+                DrawTutorial();
             if (showCompletion)
                 DrawCompletion();
             if (roundActive && !navigating)
@@ -337,7 +393,10 @@ namespace ShiftGoods
             GUI.DrawTexture(new Rect(20f, 20f, 990f, 1040f), menuShade);
             DrawArt(new Rect(24f, 0f, 922f, 438f), logo);
             if (DrawButton(new Rect(100f, 327f, 795f, 245f), startButton, "START"))
-                GoTo(FirstLevel);
+            {
+                if (!navigating && Application.CanStreamedLevelBeLoaded(IntroLevel))
+                    StartCoroutine(LoadWithoutTransition(IntroLevel));
+            }
             if (DrawButton(new Rect(411f, 568f, 440f, 150f), creditsButton, "CREDITS"))
                 panel = Panel.Credits;
             if (DrawButton(new Rect(266f, 730f, 444f, 155f), optionsButton, "OPTIONS"))
@@ -432,6 +491,27 @@ namespace ShiftGoods
                 GUI.DrawTexture(new Rect(x, y, width, digitHeight), digit, ScaleMode.ScaleToFit, true);
                 x += width - overlap;
             }
+        }
+
+        private void DrawTutorial()
+        {
+            Paint(Display, new Color(0.03f, 0.015f, 0.13f, 0.72f));
+
+            const float artW = 1100f;
+            const float artH = 720f;
+            float artX = 960f - artW * 0.5f;
+            const float artY = 36f;
+            if (tutorArt != null)
+                DrawArt(new Rect(artX, artY, artW, artH), tutorArt);
+            else
+                GUI.Label(new Rect(artX, artY, artW, artH), "TUTORIAL", heading);
+
+            const float buttonWidth = 560f;
+            const float buttonHeight = 160f;
+            float buttonY = Mathf.Min(artY + artH + 4f, Display.height - buttonHeight - 16f);
+            var startRect = new Rect(960f - buttonWidth * 0.5f, buttonY, buttonWidth, buttonHeight);
+            if (DrawButton(startRect, startButton, "START", true))
+                BeginRoundFromTutorial();
         }
 
         private void DrawCompletion()
