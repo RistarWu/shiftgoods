@@ -27,6 +27,22 @@ namespace ShiftGoods
         [Tooltip("Turn angle that maps to a Lean value of +/-1.")]
         private float leanAngle = 90f;
         [SerializeField] private Animator Palyer;
+        [Header("附身特效")]
+        [SerializeField]
+        [Tooltip("Effect prefab spawned at the product when the player shifts into it.")]
+        private GameObject possessEffect;
+        [SerializeField, Min(0.1f)]
+        [Tooltip("Seconds the possession effect stays visible.")]
+        private float possessEffectDuration = 1f;
+        [SerializeField, Min(0.01f)]
+        [Tooltip("Product size (largest bounds edge) that maps to an effect scale of 1.")]
+        private float possessEffectReferenceSize = 1f;
+        [SerializeField, Min(0.01f)]
+        [Tooltip("Lower clamp for the effect scale so tiny products still read clearly.")]
+        private float possessEffectMinScale = 0.3f;
+        [SerializeField, Min(0.01f)]
+        [Tooltip("Upper clamp for the effect scale so large products do not flood the view.")]
+        private float possessEffectMaxScale = 2f;
 
         private static readonly int MoveParameter = Animator.StringToHash("Move");
         private static readonly int LeanParameter = Animator.StringToHash("Lean");
@@ -198,7 +214,31 @@ namespace ShiftGoods
             possessed.TryMakeDynamic();
             possessed.IsControlled = true;
             SetAvatarVisible(false);
+            PlayPossessionEffect(possessed);
             return true;
+        }
+
+        private void PlayPossessionEffect(RollableProduct product)
+        {
+            if (possessEffect == null)
+                return;
+
+            // The effect is authored around a unit-sized character, so scale it to the
+            // possessed product's largest bounds edge while keeping extremes readable.
+            Bounds bounds = product.GetSolidBounds();
+            float size = Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+            float maxScale = Mathf.Max(possessEffectMinScale, possessEffectMaxScale);
+            float scale = Mathf.Clamp(size / possessEffectReferenceSize, possessEffectMinScale, maxScale);
+
+            Vector3 position = new Vector3(bounds.center.x, bounds.min.y + 0.01f, bounds.center.z);
+            GameObject effect = Instantiate(possessEffect, position, Quaternion.identity);
+            effect.transform.localScale = Vector3.one * scale;
+
+            // Some effect prefabs keep their systems on child objects.
+            foreach (ParticleSystem system in effect.GetComponentsInChildren<ParticleSystem>())
+                system.Play(true);
+
+            Destroy(effect, possessEffectDuration);
         }
 
         private void EndProductControl()

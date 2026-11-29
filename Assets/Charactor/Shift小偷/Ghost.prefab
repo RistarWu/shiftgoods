@@ -168,6 +168,11 @@ MonoBehaviour:
   leanSmoothTime: 0.12
   leanAngle: 90
   Palyer: {fileID: 2013514095753306051}
+  possessEffect: {fileID: 3871730096559169797, guid: 83c08c075459659428032d0f6dbf1f7a, type: 3}
+  possessEffectDuration: 1
+  possessEffectReferenceSize: 1
+  possessEffectMinScale: 0.3
+  possessEffectMaxScale: 2
 --- !u!1001 &5376143257692447314
 PrefabInstance:
   m_ObjectHideFlags: 0
