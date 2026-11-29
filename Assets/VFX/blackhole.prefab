@@ -33852,7 +33852,7 @@ GameObject:
   - component: {fileID: 4079213782923034027}
   - component: {fileID: 289321661826920215}
   m_Layer: 0
-  m_Name: Cosmic_BlackHole
+  m_Name: blackhole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
