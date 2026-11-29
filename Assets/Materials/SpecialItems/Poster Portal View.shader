@@ -11,7 +11,7 @@ Shader "ShiftGoods/Poster Portal View"
     SubShader
     {
         Tags { "RenderPipeline" = "UniversalPipeline" "RenderType" = "Opaque" "Queue" = "Geometry+10" }
-        Cull Off
+        Cull Back
         ZWrite On
 
         Pass

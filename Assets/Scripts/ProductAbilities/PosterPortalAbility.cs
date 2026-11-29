@@ -3,11 +3,14 @@ using UnityEngine.Rendering.Universal;
 
 namespace ShiftGoods
 {
+    [DefaultExecutionOrder(110)]
     public sealed class PosterPortalAbility : ProductAbility
     {
         private const string SurfaceLayer = "Portal Surface";
         private const float FlashDuration = 0.45f;
         private const float TransferCooldown = 0.65f;
+        private const float MinimumViewDistance = 0.04f;
+        private const float FrameClipOffset = 0.015f;
         private static readonly Quaternion HalfTurn = Quaternion.Euler(0f, 180f, 0f);
         private static readonly int ViewId = Shader.PropertyToID("_PortalView");
         private static readonly int ViewEnabledId = Shader.PropertyToID("_HasPortalView");
@@ -21,6 +24,7 @@ namespace ShiftGoods
 
         private readonly Collider[] exitObstacles = new Collider[24];
         private Renderer portalSurface;
+        private Bounds apertureBounds;
         private Material authoredMaterial;
         private Material displayMaterial;
         private RenderTexture viewTexture;
@@ -56,6 +60,10 @@ namespace ShiftGoods
             if (!portalSurface || surfaceLayer < 0)
                 return;
 
+            if (!portalSurface.TryGetComponent(out MeshFilter meshFilter) || !meshFilter.sharedMesh)
+                return;
+
+            apertureBounds = meshFilter.sharedMesh.bounds;
             authoredMaterial = portalSurface.sharedMaterial;
             if (!authoredMaterial || !authoredMaterial.HasProperty(ViewId))
                 return;
@@ -76,15 +84,12 @@ namespace ShiftGoods
             viewCamera = cameraObject.AddComponent<Camera>();
             viewCamera.enabled = false;
             viewCamera.targetTexture = viewTexture;
-            viewCamera.cullingMask = ~(1 << surfaceLayer);
             viewCamera.depth = -10f;
-            viewCamera.nearClipPlane = 0.055f;
-            viewCamera.farClipPlane = 32f;
-            viewCamera.fieldOfView = 68f;
             viewCamera.clearFlags = CameraClearFlags.SolidColor;
             viewCamera.backgroundColor = new Color(0.035f, 0.02f, 0.07f);
             viewCamera.allowHDR = false;
             viewCamera.allowMSAA = false;
+            viewCamera.useOcclusionCulling = false;
 
             UniversalAdditionalCameraData cameraData = viewCamera.GetUniversalAdditionalCameraData();
             cameraData.renderShadows = false;
@@ -97,23 +102,59 @@ namespace ShiftGoods
             if (!viewCamera)
                 return;
 
-            bool linked = partner && partner.isActiveAndEnabled;
+            bool linked = PositionView(Camera.main);
             viewCamera.enabled = linked;
             displayMaterial.SetFloat(ViewEnabledId, linked ? 1f : 0f);
-            if (linked)
-            {
-                // Observe just beyond the exit so its supporting surface does not block the view.
-                Transform exit = partner.transform;
-                Vector3 normal = exit.forward;
-                bool onFloor = normal.y > 0.65f;
-                Vector3 look = onFloor ? exit.up + normal * 0.26f : normal + exit.up * 0.08f;
-                Vector3 up = onFloor ? normal : exit.up;
-                viewCamera.transform.SetPositionAndRotation(exit.position + normal * (onFloor ? 0.28f : 0.1f),
-                    Quaternion.LookRotation(look, up));
-            }
 
             displayMaterial.SetFloat(FlashId, flashRemaining / FlashDuration);
             flashRemaining = Mathf.Max(0f, flashRemaining - Time.deltaTime);
+        }
+
+        private bool PositionView(Camera viewer)
+        {
+            if (!viewer || !partner || !partner.isActiveAndEnabled || !partner.portalSurface)
+                return false;
+
+            Vector3 sourceCenter = portalSurface.transform.TransformPoint(apertureBounds.center);
+            Vector3 sourceEye = transform.InverseTransformDirection(viewer.transform.position - sourceCenter);
+            if (sourceEye.z <= MinimumViewDistance)
+                return false;
+
+            Vector2 sourceSize = ApertureHalfSize();
+            Vector2 exitSize = partner.ApertureHalfSize();
+            if (sourceSize.x <= 0.001f || sourceSize.y <= 0.001f || exitSize.x <= 0.001f || exitSize.y <= 0.001f)
+                return false;
+
+            Transform exit = partner.transform;
+            Vector3 exitCenter = partner.portalSurface.transform.TransformPoint(partner.apertureBounds.center);
+            float horizontalScale = exitSize.x / sourceSize.x;
+            float verticalScale = exitSize.y / sourceSize.y;
+
+            // Treat the two faces as one opening viewed from opposite sides of the frame.
+            Vector3 exitEye = new Vector3(-sourceEye.x * horizontalScale, sourceEye.y * verticalScale,
+                -sourceEye.z * horizontalScale);
+            viewCamera.transform.SetPositionAndRotation(exitCenter + exit.TransformDirection(exitEye), exit.rotation);
+            viewCamera.cullingMask = viewer.cullingMask & ~(1 << portalSurface.gameObject.layer);
+
+            // Start just past the exit so its supporting wall or floor stays outside the view.
+            float depth = -exitEye.z;
+            float near = depth + FrameClipOffset;
+            float far = near + viewer.farClipPlane;
+            float scale = near / depth;
+            viewCamera.nearClipPlane = near;
+            viewCamera.farClipPlane = far;
+            viewCamera.projectionMatrix = Matrix4x4.Frustum(
+                (-exitSize.x - exitEye.x) * scale, (exitSize.x - exitEye.x) * scale,
+                (-exitSize.y - exitEye.y) * scale, (exitSize.y - exitEye.y) * scale, near, far);
+            return true;
+        }
+
+        private Vector2 ApertureHalfSize()
+        {
+            Transform aperture = portalSurface.transform;
+            return new Vector2(
+                aperture.TransformVector(Vector3.right * apertureBounds.extents.x).magnitude,
+                aperture.TransformVector(Vector3.up * apertureBounds.extents.y).magnitude);
         }
 
         private void OnDisable()
