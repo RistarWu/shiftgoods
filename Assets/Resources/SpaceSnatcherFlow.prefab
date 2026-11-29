@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4306683870625118619}
   - component: {fileID: 9056856910214472303}
+  - component: {fileID: 9056856910214472304}
   m_Layer: 0
   m_Name: SpaceSnatcherFlow
   m_TagString: Untagged
@@ -253,6 +254,9 @@ MonoBehaviour:
   completionArt: {fileID: 2800000, guid: ed7246b581f3f2e40a85d1e934af97a7, type: 3}
   nextLevelButton: {fileID: 2800000, guid: 6b86778f8efa2f54d82455767f073adf, type: 3}
   tutorArt: {fileID: 2800000, guid: ca114558449144a428a17983bfc73467, type: 3}
+  failureArt: {fileID: 2800000, guid: 67e01018dc59ed14796a1721fd0ea81f, type: 3}
+  failureHomeButton: {fileID: 2800000, guid: 003c694b84134b741a6a4cec106ecb1c, type: 3}
+  failureRetryButton: {fileID: 2800000, guid: 07b04da0d3754544ea9081b885a5e161, type: 3}
   scoreDigits:
   - {fileID: 2800000, guid: f91dca9fc9cf4d832fe3910f0cee7a23, type: 3}
   - {fileID: 2800000, guid: c54b0c8818f878e8b71ecd5b2d18b09b, type: 3}
@@ -268,3 +272,27 @@ MonoBehaviour:
   firstLevelClockPosition: {x: -3.05, y: 0.25, z: -1.94}
   secondLevelClockPosition: {x: -15.64, y: 1.12, z: -4.35}
   thirdLevelClockPosition: {x: -3.05, y: 0.25, z: -1.94}
+--- !u!114 &9056856910214472304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2344171192678084879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d56a5e704f407c48aa9170f5633dcdf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.MUSIC
+  startpageMusic: {fileID: 8300000, guid: f45f8fe9061902740aaf04124c5cf686, type: 3}
+  l0Music: {fileID: 8300000, guid: 13f8f485ef3f70e4aae3f363e3c9ba14, type: 3}
+  bgMusic: {fileID: 8300000, guid: b569fe2e30581dd4ca8dcfb82c70e20b, type: 3}
+  buttonSfx: {fileID: 8300000, guid: ce421384d62da324a837bd2e7250dee2, type: 3}
+  checkoutSfx: {fileID: 8300000, guid: 3c16424fd983cf3419c5f2711f591673, type: 3}
+  successSfx: {fileID: 8300000, guid: 85153522cc561b44ca7c96cf83fc6d1c, type: 3}
+  failureSfx: {fileID: 8300000, guid: b361c4159ff17384ea7b947b0f37543c, type: 3}
+  drinkLoop: {fileID: 8300000, guid: 79e27184c65c9f844b4b4d2f72a06156, type: 3}
+  fanLoop: {fileID: 8300000, guid: f1b98f432aa2f9a4891e0c736449f824, type: 3}
+  musicVolume: 0.7
+  sfxVolume: 1
+
