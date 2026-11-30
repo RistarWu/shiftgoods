@@ -22,6 +22,12 @@ namespace ShiftGoods
             DropsRemaining = Mathf.Max(0, dropCapacity);
         }
 
+        internal void ConfigureBottle(DrinkDrop drop, Transform mouth)
+        {
+            bottleMouth = mouth;
+            dropPrefab = drop;
+        }
+
         public override void Step(Vector3 movement, Ray aim, bool pressed, bool held)
         {
             base.Step(movement, aim, pressed, held);

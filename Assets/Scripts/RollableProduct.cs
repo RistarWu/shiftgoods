@@ -67,9 +67,20 @@ namespace ShiftGoods
             {
                 restingOnDisplay = false;
                 Body.isKinematic = false;
+                if (Body.collisionDetectionMode == CollisionDetectionMode.Discrete)
+                    Body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
             }
 
             return !Body.isKinematic;
+        }
+
+        internal void ConfigureStock(int points)
+        {
+            checkoutPoints = points;
+            restingOnDisplay = true;
+            if (rollMoveSpeed <= 0f)
+                rollMoveSpeed = 2.4f;
+            Ability = GetComponent<ProductAbility>();
         }
 
         internal FixedJoint StickTo(Rigidbody carrier)
