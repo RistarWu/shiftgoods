@@ -293,6 +293,7 @@ MonoBehaviour:
   failureSfx: {fileID: 8300000, guid: b361c4159ff17384ea7b947b0f37543c, type: 3}
   drinkLoop: {fileID: 8300000, guid: 79e27184c65c9f844b4b4d2f72a06156, type: 3}
   fanLoop: {fileID: 8300000, guid: f1b98f432aa2f9a4891e0c736449f824, type: 3}
+  ufoLoop: {fileID: 8300000, guid: 34919ba4e1db2eb4ea66c58378fad6c9, type: 3}
   musicVolume: 0.7
   sfxVolume: 1
 

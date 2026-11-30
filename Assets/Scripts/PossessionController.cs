@@ -295,6 +295,9 @@ namespace ShiftGoods
             Vector3 center = ControlCenter;
             float closestDistance = possessRange * possessRange;
             RollableProduct closest = null;
+            CartAbility cart = possessed != null ? possessed.Ability as CartAbility : null;
+            if (cart != null && !cart.isActiveAndEnabled)
+                cart = null;
 
             int count = Physics.OverlapSphereNonAlloc(center, possessRange, overlapBuffer, ~0, QueryTriggerInteraction.Ignore);
             while (count == overlapBuffer.Length)
@@ -315,12 +318,16 @@ namespace ShiftGoods
                 if (distance < closestDistance
                     || (distance == closestDistance && (closest == null || product == highlightedProduct)))
                 {
+                    if (cart != null && !cart.CanLoad(product))
+                        continue;
                     closestDistance = distance;
                     closest = product;
                 }
             }
 
             SetHighlightedProduct(closest);
+            if (cart != null)
+                cart.SetLoadTarget(closest);
         }
 
         private void SetHighlightedProduct(RollableProduct product)

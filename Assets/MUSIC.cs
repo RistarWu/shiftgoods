@@ -17,6 +17,7 @@ namespace ShiftGoods
         [SerializeField] private AudioClip failureSfx;
         [SerializeField] private AudioClip drinkLoop;
         [SerializeField] private AudioClip fanLoop;
+        [SerializeField] private AudioClip ufoLoop;
         [SerializeField, Range(0f, 1f)] private float musicVolume = 0.7f;
         [SerializeField, Range(0f, 1f)] private float sfxVolume = 1f;
 
@@ -24,6 +25,7 @@ namespace ShiftGoods
         private AudioSource sfxSource;
         private AudioSource drinkSource;
         private AudioSource fanSource;
+        private AudioSource ufoSource;
 
         private void Awake()
         {
@@ -46,6 +48,9 @@ namespace ShiftGoods
             fanSource = gameObject.AddComponent<AudioSource>();
             ConfigureLoopSource(fanSource);
 
+            ufoSource = gameObject.AddComponent<AudioSource>();
+            ConfigureLoopSource(ufoSource);
+
             SceneManager.sceneLoaded += OnSceneLoaded;
             PlayBgmForScene(SceneManager.GetActiveScene().name);
         }
@@ -63,6 +68,7 @@ namespace ShiftGoods
                 return;
             SetDrinkLoop(false);
             SetFanLoop(false);
+            SetLoop(ufoSource, ufoLoop, false);
             PlayBgmForScene(scene.name);
         }
 
@@ -151,6 +157,12 @@ namespace ShiftGoods
         public static void SetFanSound(bool playing)
         {
             Instance?.SetFanLoop(playing);
+        }
+
+        public static void SetUfoSound(bool playing)
+        {
+            if (Instance != null)
+                Instance.SetLoop(Instance.ufoSource, Instance.ufoLoop, playing);
         }
 
         private void PlayOneShot(AudioClip clip)

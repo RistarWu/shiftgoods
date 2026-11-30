@@ -20,10 +20,11 @@ namespace ShiftGoods
             DrivePlanar(Horizontal(movement), flySpeed);
             float climb = (movement.y * climbSpeed - Body.linearVelocity.y) / Time.fixedDeltaTime;
             Body.AddForce(Vector3.up * Mathf.Clamp(climb, -20f, 20f), ForceMode.Acceleration);
+            MUSIC.SetUfoSound(true);
 
             if (!held || tractorPoint == null)
             {
-                StopUsing();
+                StopTractor();
                 return;
             }
 
@@ -31,7 +32,7 @@ namespace ShiftGoods
                 tractorVisual.SetActive(true);
 
             Vector3 origin = Body.position;
-            Vector3 capturePoint = origin + Body.rotation * tractorPoint.localPosition;
+            Vector3 capturePoint = origin + Body.rotation * Vector3.Scale(tractorPoint.localPosition, transform.lossyScale);
             if (!CanCapture(target, origin))
                 target = FindTarget(origin, capturePoint);
             if (target == null)
@@ -47,6 +48,12 @@ namespace ShiftGoods
         }
 
         public override void StopUsing()
+        {
+            MUSIC.SetUfoSound(false);
+            StopTractor();
+        }
+
+        private void StopTractor()
         {
             target = null;
             if (tractorVisual != null)

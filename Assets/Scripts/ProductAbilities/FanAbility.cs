@@ -16,10 +16,11 @@ namespace ShiftGoods
         {
             Quaternion rotation = Body.rotation;
             Vector3 localForward = outlet != null ? outlet.localRotation * Vector3.forward : Vector3.forward;
-            if (movement.sqrMagnitude > 0.001f)
+            Vector3 cameraForward = Horizontal(aim.direction);
+            if (cameraForward.sqrMagnitude > 0.001f)
             {
                 float outletYaw = Vector3.SignedAngle(Vector3.forward, Horizontal(localForward), Vector3.up);
-                rotation = Quaternion.LookRotation(movement, Vector3.up) * Quaternion.Euler(0f, -outletYaw, 0f);
+                rotation = Quaternion.LookRotation(cameraForward, Vector3.up) * Quaternion.Euler(0f, -outletYaw, 0f);
                 Body.MoveRotation(rotation);
             }
 
