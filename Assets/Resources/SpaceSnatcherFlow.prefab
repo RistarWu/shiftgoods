@@ -248,7 +248,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 38c627654088db14289192cdfbb03e3c, type: 3}
   logo: {fileID: 2800000, guid: ebecd82462260c642980967ec15e6371, type: 3}
   startButton: {fileID: 2800000, guid: a026dde027b9ac748acccbc7de31db71, type: 3}
-  creditsButton: {fileID: 2800000, guid: 0b36435cbd37abd44b95cde7d2816be3, type: 3}
+  creditsButton: {fileID: 2800000, guid: ffe3ceb8f733e2244b0200c8f4b1c7f1, type: 3}
   optionsButton: {fileID: 2800000, guid: daff2eded5bf4d0439c2ba8e6ec3f76d, type: 3}
   quitButton: {fileID: 2800000, guid: c0e4bf39686867d45b57eb3958c18c6a, type: 3}
   completionArt: {fileID: 2800000, guid: ed7246b581f3f2e40a85d1e934af97a7, type: 3}

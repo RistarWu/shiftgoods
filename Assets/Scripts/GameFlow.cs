@@ -21,6 +21,9 @@ namespace ShiftGoods
         [SerializeField, Min(1)] private float transitionFramesPerSecond = 30f;
         [SerializeField, Min(0.35f)] private float completionSeconds = 1.65f;
         [SerializeField] private string engineer = "Ristar Wu";
+        [SerializeField] private string gameDesignArt = "Ariel Zhang";
+        [SerializeField] private string levelDesignVfx = "Jingdan Wang";
+        [SerializeField] private string gameDesignModeling = "Lingxiao Dong";
         [SerializeField] private Texture2D[] menuFrames;
         [SerializeField] private Texture2D[] transitionFrames;
         [SerializeField] private Texture2D logo;
@@ -480,7 +483,7 @@ namespace ShiftGoods
                 if (!navigating && Application.CanStreamedLevelBeLoaded(IntroLevel))
                     StartCoroutine(LoadWithoutTransition(IntroLevel));
             }
-            if (DrawButton(new Rect(411f, 568f, 440f, 150f), creditsButton, "CREDITS"))
+            if (DrawButton(new Rect(411f, 538f, 440f, 210f), creditsButton, "CREDITS"))
                 panel = Panel.Credits;
             if (DrawButton(new Rect(266f, 730f, 444f, 155f), optionsButton, "OPTIONS"))
                 panel = Panel.Options;
@@ -521,18 +524,28 @@ namespace ShiftGoods
             }
             else
             {
-                GUI.Label(new Rect(510f, ending ? 446f : 265f, 900f, 88f),
+                GUI.Label(new Rect(510f, 220f, 900f, 70f),
                     ending ? "THANKS FOR PLAYING" : "CREDITS", heading);
-                float creditsTop = ending ? 560f : 455f;
-                GUI.Label(new Rect(510f, creditsTop, 900f, 50f), "ENGINEER", label);
-                GUI.Label(new Rect(510f, creditsTop + 50f, 900f, 65f), engineer, heading);
+                float y = 300f;
+                DrawCredit(ref y, "ENGINEER", engineer);
+                DrawCredit(ref y, "GAME DESIGN / 2D ART", gameDesignArt);
+                DrawCredit(ref y, "LEVEL DESIGN / VFX", levelDesignVfx);
+                DrawCredit(ref y, "GAME DESIGN / MODELING", gameDesignModeling);
             }
 
-            if (DrawButton(new Rect(760f, 768f, 400f, 76f), null, ending ? "MAIN MENU" : "BACK"))
+            if (DrawButton(new Rect(760f, 800f, 400f, 70f), null, ending ? "MAIN MENU" : "BACK"))
             {
                 if (ending) GoTo(MenuScene);
                 else ClosePanel();
             }
+        }
+
+        private void DrawCredit(ref float y, string role, string name)
+        {
+            GUI.Label(new Rect(510f, y, 900f, 36f), role, label);
+            y += 34f;
+            GUI.Label(new Rect(510f, y, 900f, 48f), name, heading);
+            y += 58f;
         }
 
         private void DrawTimer()
