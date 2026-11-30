@@ -7655,13 +7655,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1845295067}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 46406376}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &46406374 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 46406373}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &46406375 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 46406373}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &46406376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 46406375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 802941940}
+  - {fileID: 398704249}
+  - {fileID: 401659434}
+  - {fileID: 1520191381}
+  - {fileID: 1938329639}
+  - {fileID: 826250198}
 --- !u!1001 &46716337
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8106,13 +8135,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1271212316}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 54181018}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &54181016 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 54181015}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &54181017 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 54181015}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &54181018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54181017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 485585492}
+  - {fileID: 848681832}
+  - {fileID: 262464304}
+  - {fileID: 1025670404}
+  - {fileID: 528554953}
+  - {fileID: 1520244022}
 --- !u!1001 &55967530
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10027,13 +10085,66 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4693326835490034, guid: 08769f3c3087248409310aa205db1a02, type: 3}
       insertIndex: -1
       addedObject: {fileID: 183293856}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 90245645}
+    - targetCorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 90245646}
   m_SourcePrefab: {fileID: 100100000, guid: 08769f3c3087248409310aa205db1a02, type: 3}
 --- !u!4 &90245643 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4693326835490034, guid: 08769f3c3087248409310aa205db1a02, type: 3}
   m_PrefabInstance: {fileID: 90245642}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &90245644 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+  m_PrefabInstance: {fileID: 90245642}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &90245645
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90245644}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.7962831, y: 0.39064035, z: 0.8478125}
+  m_Center: {x: 0, y: 0.19532017, z: 0}
+--- !u!114 &90245646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90245644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1668059586}
+  - {fileID: 1722244980}
+  - {fileID: 574463685}
+  - {fileID: 1328106747}
+  - {fileID: 546430188}
+  - {fileID: 984283754}
 --- !u!1001 &92715611
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10705,13 +10816,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4081844206897906, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 204373253}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1027264026675796, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 100085578}
   m_SourcePrefab: {fileID: 100100000, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
 --- !u!4 &100085576 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4081844206897906, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
   m_PrefabInstance: {fileID: 100085575}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &100085577 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1027264026675796, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
+  m_PrefabInstance: {fileID: 100085575}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &100085578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100085577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.49839494
+  productRows:
+  - {fileID: 416376043}
+  - {fileID: 1281448842}
+  - {fileID: 2071627506}
+  - {fileID: 1563503278}
+  - {fileID: 456499961}
+  - {fileID: 1144801841}
 --- !u!1001 &101482285
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13989,13 +14129,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 256430395}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 136010081}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &136010079 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 136010078}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &136010080 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 136010078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &136010081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136010080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1089491109}
+  - {fileID: 1964599821}
+  - {fileID: 1382896860}
+  - {fileID: 1247797364}
+  - {fileID: 1374370688}
+  - {fileID: 890615797}
 --- !u!4 &139075611 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4005950065304386, guid: 6385d27c729218a48928814c096cda28, type: 3}
@@ -19023,13 +19192,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4588172801353690, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1784762138}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1126045543087702, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 226927621}
   m_SourcePrefab: {fileID: 100100000, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
 --- !u!4 &226927619 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4588172801353690, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
   m_PrefabInstance: {fileID: 226927618}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &226927620 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1126045543087702, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
+  m_PrefabInstance: {fileID: 226927618}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &226927621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226927620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 618374878}
+  - {fileID: 1490355180}
+  - {fileID: 1380459245}
+  - {fileID: 1452629233}
+  - {fileID: 1740416758}
+  - {fileID: 829859316}
 --- !u!1001 &227816774
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21095,13 +21293,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4081844206897906, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2000685676}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1027264026675796, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 251945098}
   m_SourcePrefab: {fileID: 100100000, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
 --- !u!4 &251945096 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4081844206897906, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
   m_PrefabInstance: {fileID: 251945095}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &251945097 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1027264026675796, guid: d898a5e4e86890a4c8ebbf4e3b33aaab, type: 3}
+  m_PrefabInstance: {fileID: 251945095}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &251945098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251945097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.49839494
+  productRows:
+  - {fileID: 102192252}
+  - {fileID: 684720105}
+  - {fileID: 1813321286}
+  - {fileID: 146069571}
+  - {fileID: 1496320400}
+  - {fileID: 1247138332}
 --- !u!1 &255143326
 GameObject:
   m_ObjectHideFlags: 0
@@ -24601,8 +24828,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2092125121}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 310273335}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+--- !u!1 &310273334 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 310273333}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &310273335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310273334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1122129944}
+  - {fileID: 1162523637}
+  - {fileID: 1652889191}
+  - {fileID: 574750365}
+  - {fileID: 2029440007}
+  - {fileID: 1168395119}
 --- !u!1001 &310509311
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25008,13 +25264,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 524892387}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 316070210}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &316070208 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 316070207}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &316070209 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 316070207}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &316070210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316070209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1690123849}
+  - {fileID: 1103691653}
+  - {fileID: 682405873}
+  - {fileID: 2057042285}
+  - {fileID: 389177100}
+  - {fileID: 1732686948}
 --- !u!1001 &316524816
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30074,13 +30359,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4588172801353690, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 553903761}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1126045543087702, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 381105690}
   m_SourcePrefab: {fileID: 100100000, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
 --- !u!4 &381105688 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4588172801353690, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
   m_PrefabInstance: {fileID: 381105687}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &381105689 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1126045543087702, guid: a0e43cfe98572c445afaf7850bcf1ee6, type: 3}
+  m_PrefabInstance: {fileID: 381105687}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &381105690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381105689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 2056622386}
+  - {fileID: 557197922}
+  - {fileID: 851179522}
+  - {fileID: 1971707810}
+  - {fileID: 347726410}
+  - {fileID: 427540561}
 --- !u!1001 &381753851
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38490,13 +38804,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1310471540}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 503398226}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &503398224 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 503398223}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &503398225 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 503398223}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &503398226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503398225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1683648848}
+  - {fileID: 968759689}
+  - {fileID: 2117309237}
+  - {fileID: 1041000103}
+  - {fileID: 1822879330}
+  - {fileID: 1804954959}
 --- !u!1001 &504804062
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44289,13 +44632,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 746111593}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 572204028}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &572204026 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 572204025}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &572204027 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 572204025}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &572204028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572204027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 23159219}
+  - {fileID: 2020576390}
+  - {fileID: 1118385935}
+  - {fileID: 236911936}
+  - {fileID: 1829632348}
+  - {fileID: 24748099}
 --- !u!1 &574463684
 GameObject:
   m_ObjectHideFlags: 0
@@ -47170,13 +47542,66 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4693326835490034, guid: 08769f3c3087248409310aa205db1a02, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2056723481}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 617993081}
+    - targetCorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 617993082}
   m_SourcePrefab: {fileID: 100100000, guid: 08769f3c3087248409310aa205db1a02, type: 3}
 --- !u!4 &617993079 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4693326835490034, guid: 08769f3c3087248409310aa205db1a02, type: 3}
   m_PrefabInstance: {fileID: 617993078}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &617993080 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+  m_PrefabInstance: {fileID: 617993078}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &617993081
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617993080}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.7962831, y: 0.39064035, z: 0.8478125}
+  m_Center: {x: 0, y: 0.19532017, z: 0}
+--- !u!114 &617993082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617993080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 669497560}
+  - {fileID: 18361528}
+  - {fileID: 324038296}
+  - {fileID: 255143327}
+  - {fileID: 481273656}
+  - {fileID: 547855317}
 --- !u!1001 &618019696
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54200,13 +54625,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2114654766}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 709978283}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &709978281 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 709978280}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &709978282 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 709978280}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &709978283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 709978282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 455312104}
+  - {fileID: 470889306}
+  - {fileID: 623895072}
+  - {fileID: 1707888428}
+  - {fileID: 196250184}
+  - {fileID: 2146953888}
 --- !u!4 &710159994 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4747761892856734, guid: 8779ec2e7fbe9f1468c9456eb0bc52eb, type: 3}
@@ -58206,13 +58660,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1499079008}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 783296263}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &783296261 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 783296260}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &783296262 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 783296260}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &783296263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 783296262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1759415001}
+  - {fileID: 171030567}
+  - {fileID: 828247224}
+  - {fileID: 251497991}
+  - {fileID: 809557716}
+  - {fileID: 128386914}
 --- !u!1 &783602278
 GameObject:
   m_ObjectHideFlags: 0
@@ -58418,13 +58901,66 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4693326835490034, guid: 08769f3c3087248409310aa205db1a02, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1231035150}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 785328665}
+    - targetCorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 785328666}
   m_SourcePrefab: {fileID: 100100000, guid: 08769f3c3087248409310aa205db1a02, type: 3}
 --- !u!4 &785328663 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4693326835490034, guid: 08769f3c3087248409310aa205db1a02, type: 3}
   m_PrefabInstance: {fileID: 785328662}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &785328664 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+  m_PrefabInstance: {fileID: 785328662}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &785328665
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785328664}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.7962831, y: 0.39064035, z: 0.8478125}
+  m_Center: {x: 0, y: 0.19532017, z: 0}
+--- !u!114 &785328666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785328664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1681741073}
+  - {fileID: 148381714}
+  - {fileID: 956352938}
+  - {fileID: 1579570680}
+  - {fileID: 1729572581}
+  - {fileID: 1584871117}
 --- !u!4 &785827299 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4855672749276716, guid: 1e8853c2fa9fcc74f9f268b2167360de, type: 3}
@@ -60770,6 +61306,85 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4516199989026472, guid: 23edc391f9da15c49b8ba4dbfe74247d, type: 3}
   m_PrefabInstance: {fileID: 816146265}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &817001196
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1026128557}
+    m_Modifications:
+    - target: {fileID: 2955382310619881620, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_Name
+      value: Vacuum Airflow
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.40448648
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.40448648
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.40448648
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+--- !u!4 &817001197 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4924449831897270309, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+  m_PrefabInstance: {fileID: 817001196}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &817001198 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3804353593799945570, guid: 1a1fbb0823326fa4ea3df373fbac4e08, type: 3}
+  m_PrefabInstance: {fileID: 817001196}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &818443241
 PrefabInstance:
@@ -76416,11 +77031,97 @@ PrefabInstance:
       propertyPath: m_Name
       value: shark
       objectReference: {fileID: 0}
+    - target: {fileID: 8002385378096948233, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      propertyPath: m_Mass
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8002385378096948233, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      propertyPath: m_Constraints
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 8002385378096948233, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8002385378096948233, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8002385378096948233, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      propertyPath: m_LinearDamping
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 8002385378096948233, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      propertyPath: m_AngularDamping
+      value: 0.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 8002385378096948233, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6416505975461850685, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 817001197}
+    - targetCorrespondingSourceObject: {fileID: 6416505975461850685, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1689335361}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7181637441656248094, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1026128560}
+    - targetCorrespondingSourceObject: {fileID: 7181637441656248094, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1026128559}
   m_SourcePrefab: {fileID: 100100000, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+--- !u!4 &1026128557 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6416505975461850685, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+  m_PrefabInstance: {fileID: 1026128556}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1026128558 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7181637441656248094, guid: 704b8add1c4223948a40a32394b23439, type: 3}
+  m_PrefabInstance: {fileID: 1026128556}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1026128559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026128558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88956c1fad36df6458fc3c23faac36b3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.VacuumAbility
+  range: 5
+  halfAngle: 35
+  acceleration: 14
+  airflow: {fileID: 817001198}
+  driveSpeed: 4
+  nozzleReach: 0.8
+  intake: {fileID: 1689335361}
+--- !u!114 &1026128560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026128558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6225f22d21ff694fa3c2e68c9c4cddb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.RollableProduct
+  rollSpeed: 7
+  rollAcceleration: 90
+  rollMoveSpeed: 0
+  restingOnDisplay: 1
+  checkoutPoints: 0
 --- !u!4 &1026934691 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4198457674206638, guid: b269b2dbf07fc0645a0d6036f29453da, type: 3}
@@ -78559,8 +79260,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 83185440}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1051241790}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+--- !u!1 &1051241789 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 1051241788}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1051241790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051241789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 2115291446}
+  - {fileID: 1666907912}
+  - {fileID: 1254089358}
+  - {fileID: 548196448}
+  - {fileID: 634016067}
+  - {fileID: 70495296}
 --- !u!1001 &1053264126
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90309,13 +91039,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 384371854}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1218010723}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &1218010721 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 1218010720}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1218010722 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 1218010720}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1218010723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218010722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1943271800}
+  - {fileID: 1611591996}
+  - {fileID: 1806739767}
+  - {fileID: 1625190920}
+  - {fileID: 241836612}
+  - {fileID: 15823513}
 --- !u!1 &1218635657
 GameObject:
   m_ObjectHideFlags: 0
@@ -92180,13 +92939,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1709690104}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1247612746}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &1247612744 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 1247612743}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1247612745 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 1247612743}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1247612746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247612745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 859753715}
+  - {fileID: 675471599}
+  - {fileID: 1930783285}
+  - {fileID: 319889115}
+  - {fileID: 2090488684}
+  - {fileID: 1140089375}
 --- !u!1 &1247797363
 GameObject:
   m_ObjectHideFlags: 0
@@ -97190,13 +97978,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 687030906}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1337512594}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &1337512592 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 1337512591}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1337512593 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 1337512591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1337512594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1337512593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1086754537}
+  - {fileID: 1839681159}
+  - {fileID: 144974774}
+  - {fileID: 453429580}
+  - {fileID: 579985564}
+  - {fileID: 687302855}
 --- !u!1001 &1338010301
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -121938,6 +122755,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4191179553708184, guid: efd5e68e71f75384b8eddefc11bbd93e, type: 3}
   m_PrefabInstance: {fileID: 1338400033}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1689335360
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1689335361}
+  m_Layer: 0
+  m_Name: Vacuum Intake
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1689335361
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689335360}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.00018250942, y: 0.11890746, z: 0.2859643}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1026128557}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1689479525
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -129646,13 +130494,66 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4693326835490034, guid: 08769f3c3087248409310aa205db1a02, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2129423942}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1796394587}
+    - targetCorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1796394588}
   m_SourcePrefab: {fileID: 100100000, guid: 08769f3c3087248409310aa205db1a02, type: 3}
 --- !u!4 &1796394585 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4693326835490034, guid: 08769f3c3087248409310aa205db1a02, type: 3}
   m_PrefabInstance: {fileID: 1796394584}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1796394586 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1269324308965496, guid: 08769f3c3087248409310aa205db1a02, type: 3}
+  m_PrefabInstance: {fileID: 1796394584}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1796394587
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796394586}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.7962831, y: 0.39064035, z: 0.8478125}
+  m_Center: {x: 0, y: 0.19532017, z: 0}
+--- !u!114 &1796394588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796394586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 1477192365}
+  - {fileID: 1910127657}
+  - {fileID: 1799972822}
+  - {fileID: 12920665}
+  - {fileID: 850638258}
+  - {fileID: 442382131}
 --- !u!1001 &1797402356
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -131022,8 +131923,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2038997217}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1810231970}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+--- !u!1 &1810231969 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 1810231968}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1810231970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810231969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 728374294}
+  - {fileID: 516941069}
+  - {fileID: 634868183}
+  - {fileID: 89495625}
+  - {fileID: 969833841}
+  - {fileID: 914310550}
 --- !u!1001 &1811216017
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -137964,13 +138894,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 900183487}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1897121665}
   m_SourcePrefab: {fileID: 100100000, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
 --- !u!4 &1897121663 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4686559433334628, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
   m_PrefabInstance: {fileID: 1897121662}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1897121664 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1364354890042906, guid: af36f3e1c77ec3841b0d53c9ea467c4c, type: 3}
+  m_PrefabInstance: {fileID: 1897121662}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1897121665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1897121664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c22931e1dca47d468d10e41332285c2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.ToppleableShelf
+  minimumImpactSpeed: 1.6
+  backPanelDepth: 0.12
+  productRows:
+  - {fileID: 517953722}
+  - {fileID: 117503561}
+  - {fileID: 1607924644}
+  - {fileID: 885366906}
+  - {fileID: 1080237757}
+  - {fileID: 1461165544}
 --- !u!4 &1897846577 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4424488598635374, guid: 825d3c3982107bf4cba371974d4792d4, type: 3}
@@ -156208,8 +157167,128 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4011202942650844152, guid: 837b8211af4c3ce46aefd2984dea0c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2516476827442588754}
+    - targetCorrespondingSourceObject: {fileID: 4011202942650844152, guid: 837b8211af4c3ce46aefd2984dea0c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2516476827442588753}
+    - targetCorrespondingSourceObject: {fileID: 4011202942650844152, guid: 837b8211af4c3ce46aefd2984dea0c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2516476827442588752}
+    - targetCorrespondingSourceObject: {fileID: 4011202942650844152, guid: 837b8211af4c3ce46aefd2984dea0c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2516476827442588751}
+    - targetCorrespondingSourceObject: {fileID: 4011202942650844152, guid: 837b8211af4c3ce46aefd2984dea0c4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2516476827442588750}
   m_SourcePrefab: {fileID: 100100000, guid: 837b8211af4c3ce46aefd2984dea0c4c, type: 3}
+--- !u!1 &2516476827442588749 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4011202942650844152, guid: 837b8211af4c3ce46aefd2984dea0c4c, type: 3}
+  m_PrefabInstance: {fileID: 2516476827442588748}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2516476827442588750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2516476827442588749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b39c714766f36d94f9a5357e7dbd3520, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.SeaUrchinAbility
+  terrainShell: {fileID: 2516476827442588752}
+  stickyCore: {fileID: 2516476827442588751}
+--- !u!135 &2516476827442588751
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2516476827442588749}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.2542019
+  m_Center: {x: 0.0014966726, y: 0.009851694, z: 0.020327568}
+--- !u!135 &2516476827442588752
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2516476827442588749}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.5295146
+  m_Center: {x: 0.0014966726, y: 0.009851694, z: 0.020327568}
+--- !u!114 &2516476827442588753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2516476827442588749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6225f22d21ff694fa3c2e68c9c4cddb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.RollableProduct
+  rollSpeed: 7
+  rollAcceleration: 90
+  rollMoveSpeed: 2.4
+  restingOnDisplay: 1
+  checkoutPoints: 0
+--- !u!54 &2516476827442588754
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2516476827442588749}
+  serializedVersion: 5
+  m_Mass: 1.6
+  m_LinearDamping: 0.18
+  m_AngularDamping: 0.78
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

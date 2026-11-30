@@ -4,44 +4,20 @@ namespace ShiftGoods
 {
     public sealed class BlackHoleField : MonoBehaviour
     {
-        private static readonly int EffectAge = Shader.PropertyToID("_EffectAge");
-
         [SerializeField, Min(0.1f)] private float radius = 3.2f;
         [SerializeField, Min(0.1f)] private float lifetime = 5f;
         [SerializeField, Min(0f)] private float pull = 13f;
-        [SerializeField] private Renderer vortexVisual;
 
         private RollableProduct owner;
-        private MaterialPropertyBlock visualProperties;
-        private float spawnTime;
 
         private void Awake()
         {
-            spawnTime = Time.time;
-            if (vortexVisual != null)
-            {
-                visualProperties = new MaterialPropertyBlock();
-                SetVisualAge(0f);
-            }
             Destroy(gameObject, lifetime);
         }
 
         public void Initialize(RollableProduct source)
         {
             owner = source;
-        }
-
-        private void Update()
-        {
-            if (vortexVisual != null)
-                SetVisualAge(Mathf.Clamp01((Time.time - spawnTime) / lifetime));
-        }
-
-        private void SetVisualAge(float age)
-        {
-            vortexVisual.GetPropertyBlock(visualProperties);
-            visualProperties.SetFloat(EffectAge, age);
-            vortexVisual.SetPropertyBlock(visualProperties);
         }
 
         private void FixedUpdate()

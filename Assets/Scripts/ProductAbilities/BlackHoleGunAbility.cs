@@ -20,11 +20,11 @@ namespace ShiftGoods
                 return;
 
             Vector3 origin = FindShotOrigin();
-            Vector3 direction = FindAimPoint(aim) - origin;
-            direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : muzzle.forward;
+            Vector3 direction = muzzle.forward;
 
             var shot = Instantiate(shotPrefab, origin, Quaternion.LookRotation(direction));
             shot.Launch(Product, direction * shotSpeed);
+            MUSIC.PlayShotSound();
             nextShot = Time.fixedTime + cooldown;
         }
 
@@ -47,18 +47,6 @@ namespace ShiftGoods
             }
 
             return center + direction * distance;
-        }
-
-        private Vector3 FindAimPoint(Ray aim)
-        {
-            float distance = shotSpeed * BlackHoleShot.FlightSeconds;
-            foreach (RaycastHit hit in Physics.RaycastAll(aim, distance, ~0, QueryTriggerInteraction.Ignore))
-            {
-                if (hit.rigidbody != Body && hit.distance < distance)
-                    distance = hit.distance;
-            }
-
-            return aim.GetPoint(distance);
         }
     }
 }

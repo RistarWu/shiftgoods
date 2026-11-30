@@ -294,6 +294,8 @@ MonoBehaviour:
   drinkLoop: {fileID: 8300000, guid: 79e27184c65c9f844b4b4d2f72a06156, type: 3}
   fanLoop: {fileID: 8300000, guid: f1b98f432aa2f9a4891e0c736449f824, type: 3}
   ufoLoop: {fileID: 8300000, guid: 34919ba4e1db2eb4ea66c58378fad6c9, type: 3}
+  vacuumLoop: {fileID: 8300000, guid: e813e935e72785449aa9ed2bfdac00af, type: 3}
+  shotSfx: {fileID: 8300000, guid: 613df8500ab659a43b26033db139c9c3, type: 3}
   musicVolume: 0.7
   sfxVolume: 1
 

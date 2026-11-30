@@ -57,16 +57,16 @@ namespace ShiftGoods
         private void OnCollisionEnter(Collision collision)
         {
             Rigidbody other = collision.rigidbody;
-            if (stickyCore == null || Product.IsCarried || other == null || other.isKinematic
+            if (stickyCore == null || Product.IsCarried || other == null
                 || !other.TryGetComponent(out RollableProduct target) || !target.isActiveAndEnabled
-                || target.IsCarried || target.IsControlled
+                || !target.CanBecomeDynamic || target.IsCarried || target.IsControlled
                 || (target.Ability is SeaUrchinAbility urchin && urchin.HasCargo))
                 return;
 
             for (int index = 0; index < collision.contactCount; index++)
             {
                 ContactPoint contact = collision.GetContact(index);
-                if (contact.thisCollider != stickyCore)
+                if (contact.thisCollider != stickyCore || !target.TryMakeDynamic())
                     continue;
 
                 // The fixed joint keeps the cargo's rigidbody and collision shape in the simulation.

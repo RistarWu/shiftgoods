@@ -27,6 +27,17 @@ namespace ShiftGoods
                 Load(loadTarget);
         }
 
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (!Product.IsControlled || (collision.rigidbody != null && !collision.rigidbody.isKinematic))
+                return;
+
+            // A hit can reach the shelf through goods that are still sitting on it.
+            var shelf = collision.collider.GetComponentInParent<ToppleableShelf>();
+            if (shelf != null)
+                shelf.ReceiveCartImpact(collision);
+        }
+
         public override void Preview(Ray aim)
         {
             if (targetMarker == null)
