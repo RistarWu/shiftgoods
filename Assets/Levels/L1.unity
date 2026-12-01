@@ -15193,7 +15193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8e2f1a04c6d4e7f9a1b3c5d7e9f0123, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShiftGoods.LevelScoreGoals
-  winScore: 20
+  winScore: 100
 --- !u!1001 &158874037
 PrefabInstance:
   m_ObjectHideFlags: 0
