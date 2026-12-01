@@ -199978,12 +199978,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 957521259}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.22, z: 0.20999864}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.000000029802322, y: 0.07000005, z: 0.20999864}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1239963848}
+  m_Father: {fileID: 1239963850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &957575515
 PrefabInstance:
@@ -259952,10 +259952,10 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 9198005655682241735, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 957521260}
-    - targetCorrespondingSourceObject: {fileID: 9198005655682241735, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 457876468}
+    - targetCorrespondingSourceObject: {fileID: 9130100961884831793, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 957521260}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8918962084209957285, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
       insertIndex: -1
@@ -259971,10 +259971,10 @@ PrefabInstance:
       addedObject: {fileID: 1239963851}
     - targetCorrespondingSourceObject: {fileID: 8918962084209957285, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1239963850}
-    - targetCorrespondingSourceObject: {fileID: 8918962084209957285, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1239963849}
+    - targetCorrespondingSourceObject: {fileID: 3154627844177206312, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1239963856}
   m_SourcePrefab: {fileID: 100100000, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
 --- !u!1 &1239963847 stripped
 GameObject:
@@ -260002,29 +260002,14 @@ MonoBehaviour:
   halfAngle: 35
   acceleration: 14
   airflow: {fileID: 457876466}
+  head: {fileID: 1239963850}
   outlet: {fileID: 957521260}
   driveSpeed: 3
---- !u!65 &1239963850
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+--- !u!4 &1239963850 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9130100961884831793, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
+  m_PrefabInstance: {fileID: 1239963846}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1239963847}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.4940195, y: 0.4940195, z: 0.36}
-  m_Center: {x: 0, y: 1.22, z: -0.02}
 --- !u!65 &1239963851
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -260111,6 +260096,32 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 3
+--- !u!1 &1239963855 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3154627844177206312, guid: 75d8e770a999e394b99b5dbaddd4fd40, type: 3}
+  m_PrefabInstance: {fileID: 1239963846}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1239963856
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239963855}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.4940195, y: 0.4940195, z: 0.36}
+  m_Center: {x: -0.0000000018626451, y: 0.07000005, z: -0.019999983}
 --- !u!1001 &1240002781
 PrefabInstance:
   m_ObjectHideFlags: 0

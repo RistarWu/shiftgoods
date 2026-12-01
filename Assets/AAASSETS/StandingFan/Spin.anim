@@ -684,7 +684,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: fan-blades
+    path: Fan Head/fan-blades
   m_CompressedRotationCurves: []
   m_EulerCurves: []
   m_PositionCurves: []
